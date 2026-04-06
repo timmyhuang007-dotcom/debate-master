@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Debate Masters - Dashboard</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary-container": "#663100",
+                    "on-secondary-fixed-variant": "#713700",
+                    "surface-container-lowest": "#ffffff",
+                    "surface": "#f2fbfd",
+                    "on-secondary-fixed": "#301400",
+                    "on-surface": "#141d1f",
+                    "primary-container": "#101b30",
+                    "error": "#ba1a1a",
+                    "inverse-on-surface": "#e9f2f5",
+                    "surface-variant": "#dbe4e6",
+                    "primary": "#000000",
+                    "on-primary-fixed": "#101b30",
+                    "on-error": "#ffffff",
+                    "on-secondary": "#ffffff",
+                    "inverse-surface": "#293234",
+                    "secondary-fixed-dim": "#ffb783",
+                    "secondary-fixed": "#ffdcc5",
+                    "on-primary-container": "#79849d",
+                    "on-tertiary": "#ffffff",
+                    "surface-tint": "#545e76",
+                    "surface-bright": "#f2fbfd",
+                    "on-tertiary-container": "#289291",
+                    "secondary": "#944a00",
+                    "on-tertiary-fixed": "#002020",
+                    "inverse-primary": "#bbc6e2",
+                    "surface-container-high": "#e1eaec",
+                    "tertiary": "#000000",
+                    "surface-container-highest": "#dbe4e6",
+                    "on-surface-variant": "#44474c",
+                    "secondary-container": "#fc8f34",
+                    "outline-variant": "#c4c6cc",
+                    "on-error-container": "#93000a",
+                    "on-primary-fixed-variant": "#3c475d",
+                    "tertiary-fixed-dim": "#76d6d5",
+                    "tertiary-container": "#002020",
+                    "surface-container-low": "#ecf5f7",
+                    "surface-dim": "#d2dcde",
+                    "background": "#f2fbfd",
+                    "primary-fixed": "#d7e2ff",
+                    "primary-fixed-dim": "#bbc6e2",
+                    "outline": "#74777d",
+                    "on-background": "#141d1f",
+                    "on-tertiary-fixed-variant": "#004f4f",
+                    "on-primary": "#ffffff",
+                    "surface-container": "#e6eff2",
+                    "error-container": "#ffdad6",
+                    "tertiary-fixed": "#93f2f2"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Manrope"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; background-color: #f2fbfd; }
+        .glass-hud {
+            background: rgba(219, 228, 230, 0.6);
+            backdrop-filter: blur(10px);
+        }
+        .skill-radar {
+            clip-path: polygon(50% 0%, 100% 38%, 82% 100%, 18% 100%, 0% 38%);
+        }
+    </style>
+</head>
+<body class="text-on-surface">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-8 h-16 bg-[#f2fbfd] dark:bg-slate-950">
+<div class="text-2xl font-black tracking-tighter text-black dark:text-white font-headline">Debate Masters</div>
+<nav class="hidden md:flex items-center gap-8 font-headline tracking-tight font-bold text-lg">
+<a class="text-slate-500 dark:text-slate-400 hover:text-black dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors duration-200" href="#">Lobby</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-black dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors duration-200" href="#">Arena</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-black dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors duration-200" href="#">Pricing</a>
+</nav>
+<div class="flex items-center gap-4">
+<div class="relative hidden sm:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="pl-10 pr-4 py-1 bg-surface-container-low border-none rounded-xl focus:ring-2 focus:ring-secondary w-64" placeholder="Search arguments..." type="text"/>
+</div>
+<img alt="User profile with membership tier badge" class="w-10 h-10 rounded-full border-2 border-secondary-container object-cover" data-alt="portrait of a focused professional man with a clean haircut against a soft blurred library background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBiR-wGvcASl3k6gjrss1QQHpuntogxyJz2elF9fxq3BaDF6SfZJY1zi-wCfI7G8gB-W6lxSfL_I2dfyyE2aSfnfewz9flZQPRXIV-e9dbaUExJDpCrGPoob_d0cVSAvF-uf6fPvzyGlG3OVPhAug2SkVT4ejLUpEM_IG3is6ZLH1aIoTd2kjnzBen8PubnONLwNXqByioGq9LGr6Od0iettryxpVQ6gVVnoVGtPTib0jW3ahWUKRfjElhJLrgZoWxZzC90YzlMjJk"/>
+</div>
+</header>
+<!-- SideNavBar -->
+<aside class="hidden lg:flex flex-col fixed left-0 top-16 h-[calc(100vh-4rem)] p-4 w-64 bg-[#f2fbfd] dark:bg-slate-950 font-inter font-medium text-sm">
+<div class="mb-8 px-4 flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">architecture</span>
+</div>
+<div>
+<div class="text-black dark:text-white font-bold">The Architect</div>
+<div class="text-xs text-slate-500">Gold Member • Level 42</div>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 bg-[#ffffff] dark:bg-slate-800 text-[#944a00] rounded-lg shadow-sm font-bold transition-all translate-x-1" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+                Dashboard
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-[#ecf5f7] dark:hover:bg-slate-800 hover:text-black transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="gavel">gavel</span>
+                Debates
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-[#ecf5f7] dark:hover:bg-slate-800 hover:text-black transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="military_tech">military_tech</span>
+                Memberships
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-[#ecf5f7] dark:hover:bg-slate-800 hover:text-black transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+                Settings
+            </a>
+</nav>
+<button class="mt-4 w-full bg-secondary text-white py-3 rounded-xl font-bold hover:opacity-90 transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">add</span>
+            Start New Debate
+        </button>
+<div class="mt-auto pt-4">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-[#ecf5f7] dark:hover:bg-slate-800" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+                Help Center
+            </a>
+</div>
+</aside>
+<!-- Main Canvas -->
+<main class="lg:ml-64 pt-20 pb-12 px-4 md:px-8 max-w-7xl mx-auto min-h-screen">
+<!-- Hero Section: Identity & Stats -->
+<section class="grid grid-cols-1 md:grid-cols-12 gap-6 mb-12">
+<div class="md:col-span-8 bg-surface-container-low rounded-xl p-8 flex flex-col md:flex-row items-center gap-8 relative overflow-hidden">
+<div class="absolute top-0 right-0 w-64 h-64 bg-secondary/5 rounded-full -mr-20 -mt-20"></div>
+<div class="relative">
+<img alt="User Profile Avatar" class="w-32 h-32 rounded-full border-4 border-white shadow-sm object-cover" data-alt="large professional portrait of a man with expressive eyes, soft studio lighting, sharp focus on facial features" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAOqgh2Xdgy2e2inQqnzacVBUB0Y2uSPVrbIer-2U9JD4nq5NQQ-6wcOlmOAoGPoC8X-0-Oi49-5yjOPjBhiaOXFW4C9l0qSEWxmMGoyrjrbmLu0l3w2jBUXFaIA-vEhtyYyGeNzybNNy3k_6SYIu6GXNwKLt3dVbVj9skfusvZ4rdRTxCV53DLQgiWyHMB6ivjq3xz99GjbI6MAcmsiUoBsJAGX2xwo0C0PdA_4otpB2PB6Fe1KBCmQMpXHASkd_mG3kc6pq6hACo"/>
+<div class="absolute bottom-0 right-0 bg-secondary-container text-white text-[10px] font-bold px-2 py-1 rounded-full uppercase tracking-wider">Silver</div>
+</div>
+<div class="flex-1 text-center md:text-left">
+<h1 class="font-headline text-4xl font-bold tracking-tight text-primary mb-2">Welcome back, Architect.</h1>
+<p class="text-on-surface-variant font-body mb-6 max-w-md">Your intellectual standing has increased by 12% this week. Your recent rebuttal on "Economic Liberalism" was cited 4 times.</p>
+<div class="flex flex-wrap justify-center md:justify-start gap-4">
+<div class="bg-white px-4 py-2 rounded-lg shadow-sm border border-outline-variant/10">
+<span class="block text-xs uppercase text-outline font-bold">Win Streak</span>
+<span class="text-secondary font-headline text-2xl font-black">7 Games</span>
+</div>
+<div class="bg-white px-4 py-2 rounded-lg shadow-sm border border-outline-variant/10">
+<span class="block text-xs uppercase text-outline font-bold">Elo Rating</span>
+<span class="text-tertiary-container font-headline text-2xl font-black">1,842</span>
+</div>
+</div>
+</div>
+</div>
+<div class="md:col-span-4 bg-primary-container text-white rounded-xl p-8 flex flex-col justify-between relative group">
+<div class="absolute inset-0 opacity-10 bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-secondary via-transparent to-transparent"></div>
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-headline text-xl font-bold mb-1">Skill Radar</h3>
+<p class="text-xs text-on-primary-container mb-4">Competency distribution</p>
+</div>
+<span class="material-symbols-outlined text-secondary">analytics</span>
+</div>
+<div class="relative h-32 flex items-center justify-center mb-4">
+<!-- Simulated Radar Chart Visualization -->
+<div class="absolute inset-0 border border-white/10 rounded-full"></div>
+<div class="absolute inset-4 border border-white/10 rounded-full"></div>
+<div class="absolute inset-0 flex items-center justify-center">
+<div class="skill-radar bg-secondary/40 w-24 h-24 rotate-12"></div>
+</div>
+<!-- Labels -->
+<div class="absolute top-0 text-[10px] font-bold">Logic</div>
+<div class="absolute bottom-0 text-[10px] font-bold">Rhetoric</div>
+<div class="absolute left-0 -translate-x-2 text-[10px] font-bold">Evidence</div>
+<div class="absolute right-0 translate-x-2 text-[10px] font-bold">Ethics</div>
+</div>
+<button class="w-full bg-secondary py-3 rounded-xl font-bold text-white hover:scale-105 transition-transform active:scale-95 text-sm">
+                    View Full Analysis
+                </button>
+</div>
+</section>
+<!-- Bento Grid: Actions & Social -->
+<div class="grid grid-cols-1 md:grid-cols-4 lg:grid-cols-3 gap-6">
+<!-- Onboarding/Activity Column -->
+<div class="md:col-span-2 lg:col-span-1 space-y-6">
+<div class="bg-white p-6 rounded-xl border border-outline-variant/20">
+<h4 class="font-headline font-bold text-lg mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary">notifications_active</span>
+                        Recent Activity
+                    </h4>
+<div class="space-y-4">
+<div class="flex gap-3 text-sm">
+<div class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-xs">comment</span>
+</div>
+<div>
+<span class="font-bold">@LogicWhiz</span> commented on your rebuttal.
+                            <div class="text-xs text-outline">2h ago</div>
+</div>
+</div>
+<div class="flex gap-3 text-sm">
+<div class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-xs">trending_up</span>
+</div>
+<div>
+                            Ranked up to <span class="text-secondary font-bold">Top 5%</span> in Philosophy.
+                            <div class="text-xs text-outline">5h ago</div>
+</div>
+</div>
+<div class="flex gap-3 text-sm">
+<div class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-xs">mail</span>
+</div>
+<div>
+                            New debate invitation from <span class="font-bold">@TheStoic</span>.
+                            <div class="text-xs text-outline">1d ago</div>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-white p-6 rounded-xl border border-outline-variant/20 group cursor-pointer hover:border-secondary transition-colors">
+<div class="flex items-center gap-4 mb-4">
+<div class="w-12 h-12 rounded-xl bg-tertiary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary">quiz</span>
+</div>
+<h4 class="font-headline font-bold text-lg">Start Onboarding Quiz</h4>
+</div>
+<p class="text-sm text-on-surface-variant mb-4">Refine your debate style and identify your philosophical anchors.</p>
+<div class="flex items-center text-secondary font-bold text-sm">
+                        Go to Quiz <span class="material-symbols-outlined ml-1 group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</div>
+</div>
+</div>
+<!-- Historical Debates Section -->
+<div class="md:col-span-2 lg:col-span-2 bg-surface-container rounded-xl p-8">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-headline text-2xl font-bold">Historical Debates</h3>
+<a class="text-sm font-bold text-on-tertiary-container hover:underline" href="#">View All</a>
+</div>
+<div class="space-y-4">
+<!-- Debate Item 1 -->
+<div class="bg-surface-container-lowest p-5 rounded-lg flex items-center justify-between group">
+<div class="flex gap-4">
+<div class="w-1 h-12 bg-tertiary rounded-full"></div>
+<div>
+<h5 class="font-bold text-on-surface">The Ethics of AI Sentience</h5>
+<p class="text-xs text-outline">Vs. @LogicWhiz • 2 days ago</p>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="text-right">
+<div class="text-xs uppercase font-bold text-tertiary">Victory</div>
+<div class="text-lg font-black text-primary">+24 Elo</div>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors">chevron_right</span>
+</div>
+</div>
+<!-- Debate Item 2 -->
+<div class="bg-surface-container-lowest p-5 rounded-lg flex items-center justify-between group">
+<div class="flex gap-4">
+<div class="w-1 h-12 bg-secondary rounded-full"></div>
+<div>
+<h5 class="font-bold text-on-surface">Universal Basic Income Efficacy</h5>
+<p class="text-xs text-outline">Vs. @EconExpert • 1 week ago</p>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="text-right">
+<div class="text-xs uppercase font-bold text-secondary">Defeat</div>
+<div class="text-lg font-black text-primary">-12 Elo</div>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors">chevron_right</span>
+</div>
+</div>
+<!-- Debate Item 3 -->
+<div class="bg-surface-container-lowest p-5 rounded-lg flex items-center justify-between group">
+<div class="flex gap-4">
+<div class="w-1 h-12 bg-tertiary rounded-full"></div>
+<div>
+<h5 class="font-bold text-on-surface">Space Colonization vs Earth Repair</h5>
+<p class="text-xs text-outline">Vs. @GreenGiant • 2 weeks ago</p>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="text-right">
+<div class="text-xs uppercase font-bold text-tertiary">Victory</div>
+<div class="text-lg font-black text-primary">+18 Elo</div>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors">chevron_right</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Intellectual Circle Section -->
+<div class="md:col-span-4 lg:col-span-3 mt-4">
+<div class="bg-white p-8 rounded-xl border border-outline-variant/10 shadow-sm">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 mb-8">
+<div>
+<h3 class="font-headline text-2xl font-bold">Intellectual Circle</h3>
+<p class="text-on-surface-variant text-sm">Follow peers to challenge them or observe their debates.</p>
+</div>
+<div class="flex w-full md:w-auto gap-2">
+<input class="flex-1 md:w-64 px-4 py-2 bg-surface-container border-none rounded-lg focus:ring-1 focus:ring-primary text-sm" placeholder="Add username..." type="text"/>
+<button class="bg-primary text-white px-6 py-2 rounded-lg font-bold text-sm">Add Follower</button>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Circle Item 1 -->
+<div class="flex flex-col p-4 bg-surface-container-low rounded-xl border border-outline-variant/10 hover:border-secondary transition-colors">
+<div class="flex items-center gap-3 mb-4">
+<img class="w-12 h-12 rounded-full ring-2 ring-surface-container-high" data-alt="close up headshot of a smiling young woman with glasses and curly hair" src="https://lh3.googleusercontent.com/aida-public/AB6AXuABTOdAEfwr0-PSCEfTr3WwPJ0V12X8xPCuIiG9Y69RZGE-SLC_pTDgiIeTBUsnra0sjZm_01jC7wyc5VIQVkBQaXpIsvaxhs4aEYbi5fy4p8SvGyDMK_XVhaOgr4WGsrKF35f6K9MYFRCdPO9VcG0YmCkE9PLUBBsSZTzCLXiGiEonBK4XRa9nHrRh4jFN66HuZkN_ezVOMo6fUq7D8sdMrkNlma1wNgcUOYguYHTTTZ1QJcRvfWVRPbljYjnE3yrOvDTd__Gk9pU"/>
+<div>
+<div class="font-bold text-sm">@SocratesReal</div>
+<div class="flex items-center gap-1 text-[10px] text-tertiary-container font-bold uppercase tracking-wider">
+<span class="w-1.5 h-1.5 rounded-full bg-green-500"></span> Online
+                                    </div>
+</div>
+</div>
+<div class="flex gap-2">
+<button class="flex-1 text-[10px] font-bold uppercase tracking-widest bg-secondary text-white py-2 rounded-lg hover:opacity-90">Invite</button>
+<button class="p-2 border border-outline-variant rounded-lg hover:bg-white"><span class="material-symbols-outlined text-sm">visibility</span></button>
+</div>
+</div>
+<!-- Circle Item 2 -->
+<div class="flex flex-col p-4 bg-surface-container-low rounded-xl border border-outline-variant/10">
+<div class="flex items-center gap-3 mb-4 opacity-70">
+<img class="w-12 h-12 rounded-full ring-2 ring-surface-container-high" data-alt="headshot of a mature man with a beard and intense eyes in a neutral background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCiNfhosy136rwOkTs-vb0Bf4ehyTTwegK2sSaMzQGsqUD_512I0cMqj62tfo3iD81hKunVLJZlDQxf8qp1LacqlHFeYcN85TYalwF0p_XNFUpcCLFqt1bQsAuYnO7P8ut1J9aSW-M-YnTgZP_V6o4BA5i64wqwJtpFWX5_HEAIgkh_mn99UsaoaCx6J5PsciXEC-HRm2ALY_rxlyfE6UGQ7JzpQTuiiMWUrAXTLSePSIO1zVLm1SiSDF9f2SLjRJv2qzcy9Vlodp8"/>
+<div>
+<div class="font-bold text-sm">@KantLogic</div>
+<div class="text-[10px] text-outline font-bold uppercase tracking-wider">Away</div>
+</div>
+</div>
+<div class="flex gap-2">
+<button class="flex-1 text-[10px] font-bold uppercase tracking-widest bg-slate-200 text-slate-500 py-2 rounded-lg cursor-not-allowed">Invite</button>
+<button class="p-2 border border-outline-variant rounded-lg hover:bg-white"><span class="material-symbols-outlined text-sm">visibility</span></button>
+</div>
+</div>
+<!-- Circle Item 3 -->
+<div class="flex flex-col p-4 bg-surface-container-low rounded-xl border border-outline-variant/10 hover:border-secondary transition-colors">
+<div class="flex items-center gap-3 mb-4">
+<img class="w-12 h-12 rounded-full ring-2 ring-surface-container-high" data-alt="portrait of a confident woman with short dark hair in high contrast lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAFlmbHVHEy7f7dYwuqQe1tOs-HPJM9ugdrBUXg_aL54AMdDYY0zJ3AMG85OcEgvAjVBLkmCArBkHGqDfZpeimrdN9bc9T0aARkWAtcrsHd793-4R1IuJdmnTMIRjoazmkQlT2m-CCIX3Sv6_jhi1ddrzi66OQE7DS_K62ZlalWrAm0__YCebIhMPdNCrBCnjavG8B0m5aGvcNmgQKsGK8wTnIPEKZDkUIlnUpaGeddtgm-78b76JVANTaLAtyK6j-2BOmMVTUCBuA"/>
+<div>
+<div class="font-bold text-sm">@TheStoic</div>
+<div class="flex items-center gap-1 text-[10px] text-tertiary-container font-bold uppercase tracking-wider">
+<span class="w-1.5 h-1.5 rounded-full bg-green-500"></span> Online
+                                    </div>
+</div>
+</div>
+<div class="flex gap-2">
+<button class="flex-1 text-[10px] font-bold uppercase tracking-widest bg-secondary text-white py-2 rounded-lg hover:opacity-90">Invite</button>
+<button class="p-2 border border-outline-variant rounded-lg hover:bg-white"><span class="material-symbols-outlined text-sm">visibility</span></button>
+</div>
+</div>
+<!-- Circle Item 4 -->
+<div class="flex flex-col p-4 bg-surface-container-low rounded-xl border border-outline-variant/10 hover:border-secondary transition-colors">
+<div class="flex items-center gap-3 mb-4">
+<img class="w-12 h-12 rounded-full ring-2 ring-surface-container-high" data-alt="profile photo of a young man with a friendly expression in a casual setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC9J7FmjAplU_5tVzQmDxaKMp0_EL4L5B9XhUPRNx56pAP9z1lPktk16Dc2F01qnyQG1KQjUchzoTAaomKnq-CMVHlrz3Voo3iwIRcPNQe0__9ucKHwp_S_hhzG2kA3VxjAYTlT4NFBkseErA8u1rAuksWA9a0IMuOF16mJ_rny0UIpWyeb0D3-iLK2xuARZ7_FUsomGRxVfovcKcVzCILA8YgZqxE8SMqqttAOkB3DHi0CMKqKzpWyLeuOydgp-Y6jiecniMuIZCk"/>
+<div>
+<div class="font-bold text-sm">@Nietzsche_W</div>
+<div class="flex items-center gap-1 text-[10px] text-tertiary-container font-bold uppercase tracking-wider">
+<span class="w-1.5 h-1.5 rounded-full bg-green-500"></span> Online
+                                    </div>
+</div>
+</div>
+<div class="flex gap-2">
+<button class="flex-1 text-[10px] font-bold uppercase tracking-widest bg-secondary text-white py-2 rounded-lg hover:opacity-90">Invite</button>
+<button class="p-2 border border-outline-variant rounded-lg hover:bg-white"><span class="material-symbols-outlined text-sm">visibility</span></button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full py-12 px-8 flex flex-col md:flex-row justify-between items-center gap-6 bg-black dark:bg-slate-950 text-white dark:text-slate-200">
+<div class="font-manrope font-bold text-[#944a00] text-xl">Debate Masters</div>
+<div class="flex flex-wrap justify-center gap-8 font-inter text-xs tracking-wide uppercase">
+<a class="text-slate-400 hover:text-[#289291] transition-colors" href="#">Privacy Policy</a>
+<a class="text-slate-400 hover:text-[#289291] transition-colors" href="#">Terms of Service</a>
+<a class="text-slate-400 hover:text-[#289291] transition-colors" href="#">Ethical Conduct</a>
+<a class="text-slate-400 hover:text-[#289291] transition-colors" href="#">Community Guidelines</a>
+</div>
+<div class="text-slate-500 font-inter text-[10px] uppercase tracking-widest">
+            © 2024 Debate Masters. The Modern Lyceum.
+        </div>
+</footer>
+</body></html>

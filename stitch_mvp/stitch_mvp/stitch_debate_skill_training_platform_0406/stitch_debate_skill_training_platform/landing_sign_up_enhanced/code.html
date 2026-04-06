@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Debate Masters | The Modern Lyceum</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "on-secondary-container": "#663100",
+                "on-secondary-fixed-variant": "#713700",
+                "surface-container-lowest": "#ffffff",
+                "surface": "#f2fbfd",
+                "on-secondary-fixed": "#301400",
+                "on-surface": "#141d1f",
+                "primary-container": "#101b30",
+                "error": "#ba1a1a",
+                "inverse-on-surface": "#e9f2f5",
+                "surface-variant": "#dbe4e6",
+                "primary": "#000000",
+                "on-primary-fixed": "#101b30",
+                "on-error": "#ffffff",
+                "on-secondary": "#ffffff",
+                "inverse-surface": "#293234",
+                "secondary-fixed-dim": "#ffb783",
+                "secondary-fixed": "#ffdcc5",
+                "on-primary-container": "#79849d",
+                "on-tertiary": "#ffffff",
+                "surface-tint": "#545e76",
+                "surface-bright": "#f2fbfd",
+                "on-tertiary-container": "#289291",
+                "secondary": "#944a00",
+                "on-tertiary-fixed": "#002020",
+                "inverse-primary": "#bbc6e2",
+                "surface-container-high": "#e1eaec",
+                "tertiary": "#000000",
+                "surface-container-highest": "#dbe4e6",
+                "on-surface-variant": "#44474c",
+                "secondary-container": "#fc8f34",
+                "outline-variant": "#c4c6cc",
+                "on-error-container": "#93000a",
+                "on-primary-fixed-variant": "#3c475d",
+                "tertiary-fixed-dim": "#76d6d5",
+                "tertiary-container": "#002020",
+                "surface-container-low": "#ecf5f7",
+                "surface-dim": "#d2dcde",
+                "background": "#f2fbfd",
+                "primary-fixed": "#d7e2ff",
+                "primary-fixed-dim": "#bbc6e2",
+                "outline": "#74777d",
+                "on-background": "#141d1f",
+                "on-tertiary-fixed-variant": "#004f4f",
+                "on-primary": "#ffffff",
+                "surface-container": "#e6eff2",
+                "error-container": "#ffdad6",
+                "tertiary-fixed": "#93f2f2"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.125rem",
+                "lg": "0.25rem",
+                "xl": "0.5rem",
+                "full": "0.75rem"
+            },
+            "fontFamily": {
+                "headline": ["Manrope"],
+                "body": ["Inter"],
+                "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .arena-hud {
+            backdrop-filter: blur(10px);
+            background-color: rgba(219, 228, 230, 0.6);
+        }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 flex justify-between items-center px-8 h-16 bg-[#f2fbfd] dark:bg-slate-950 border-b border-outline-variant/30">
+<div class="text-2xl font-black tracking-tighter text-black dark:text-white font-headline">Debate Masters</div>
+<div class="hidden md:flex gap-8 items-center">
+<a class="font-manrope tracking-tight font-bold text-lg text-black dark:text-white border-b-2 border-[#944a00] pb-1 transition-transform active:scale-95" href="#">Lobby</a>
+<a class="font-manrope tracking-tight font-bold text-lg text-slate-500 dark:text-slate-400 hover:text-black dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors duration-200 active:scale-95" href="#how-it-works">How It Works</a>
+<a class="font-manrope tracking-tight font-bold text-lg text-slate-500 dark:text-slate-400 hover:text-black dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors duration-200 active:scale-95" href="#">Pricing</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="font-manrope font-bold text-lg text-slate-500 dark:text-slate-400 hover:text-black dark:hover:text-white transition-colors">Login</button>
+<button class="bg-primary text-white px-6 py-2 rounded-xl font-headline font-bold hover:opacity-90 transition-all active:scale-95">Sign Up</button>
+</div>
+</nav>
+<!-- Hero Section -->
+<section class="relative pt-32 pb-20 px-8 overflow-hidden">
+<div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+<div class="lg:col-span-7 z-10">
+<span class="inline-block px-4 py-1 bg-secondary text-white rounded-full font-label text-xs tracking-widest uppercase mb-6">Master the Art of Discourse</span>
+<h1 class="font-headline text-6xl md:text-7xl font-extrabold tracking-tight mb-8 leading-[1.1] text-primary">
+                    Architect Your <br/><span class="text-secondary">Next Argument.</span>
+</h1>
+<p class="text-xl text-on-surface-variant max-w-xl leading-relaxed mb-10">
+                    A modern digital Lyceum built for high-stakes reasoning. Refine your logic against elite AI bots and real-world adversaries in a structured, professional arena.
+                </p>
+<div class="flex flex-wrap gap-4">
+<button class="bg-primary text-white px-8 py-4 rounded-xl font-headline font-bold text-lg transition-transform active:scale-95">Enter The Arena</button>
+<button class="border-2 border-outline-variant bg-transparent text-primary px-8 py-4 rounded-xl font-headline font-bold text-lg hover:bg-surface-container-low transition-colors">View Curriculums</button>
+</div>
+<p class="mt-6 font-label text-sm text-on-tertiary-container flex items-center gap-2">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">verified</span>
+                    3-month free trial for all new scholars
+                </p>
+</div>
+<div class="lg:col-span-5 relative">
+<div class="relative w-full aspect-square bg-primary-container rounded-xl overflow-hidden shadow-2xl">
+<img alt="Atmospheric library view" class="w-full h-full object-cover opacity-60" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDaMa6nVOgsGbzWLm8I1MpVmXJKMGLHJ_KggJ7QeXKM6SdBAYl1BzgzMw7xbEUuyIxx-A6a5mhouEDuIFq5su6SHgpYelQlxENZzuv0o0R93FCB4IYYWdj8z60TocetvxdgK8JJq81fnIDMKT9kst6RCc-PQwIHoyZXdgh_iXCCR65PjjQlhNDcsnjP5qoUWsN0YMwdawHt9vNC3xoDfK27Ytw6DCJ08Qr-bh26kM671hByJyPYuo-kfBDWxFmNvC5R20htIeGvJwU"/>
+<div class="absolute inset-0 flex flex-col justify-end p-8 arena-hud">
+<div class="bg-surface-container-lowest p-6 rounded-lg shadow-sm border-l-4 border-tertiary">
+<p class="font-headline font-bold text-lg mb-2">Current Motion:</p>
+<p class="font-body text-on-surface italic">"This house believes that AI should be granted legal personhood status by 2030."</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- How It Works Section -->
+<section class="py-24 px-8 bg-surface-container-lowest border-y border-outline-variant/20" id="how-it-works">
+<div class="max-w-7xl mx-auto">
+<div class="text-center mb-16">
+<h2 class="font-headline text-4xl font-bold mb-4">How It Works</h2>
+<p class="text-on-surface-variant max-w-2xl mx-auto">Mastering debate is a journey. Our platform guides you through every step of rhetorical development.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-8 relative">
+<!-- Step 1 -->
+<div class="flex flex-col items-center text-center relative z-10">
+<div class="w-16 h-16 rounded-full bg-primary text-white flex items-center justify-center font-headline text-2xl font-bold mb-6 border-4 border-surface">1</div>
+<h3 class="font-headline font-bold text-xl mb-3">Case Prep</h3>
+<p class="text-sm text-on-surface-variant">Use our AI researchers to gather evidence and structure your opening arguments.</p>
+</div>
+<!-- Step 2 -->
+<div class="flex flex-col items-center text-center relative z-10">
+<div class="w-16 h-16 rounded-full bg-secondary text-white flex items-center justify-center font-headline text-2xl font-bold mb-6 border-4 border-surface">2</div>
+<h3 class="font-headline font-bold text-xl mb-3">Socratic Sparring</h3>
+<p class="text-sm text-on-surface-variant">Face our "Lysis" AI to pressure-test your logic before heading into live competition.</p>
+</div>
+<!-- Step 3 -->
+<div class="flex flex-col items-center text-center relative z-10">
+<div class="w-16 h-16 rounded-full bg-tertiary-container text-white flex items-center justify-center font-headline text-2xl font-bold mb-6 border-4 border-surface">3</div>
+<h3 class="font-headline font-bold text-xl mb-3">The Live Arena</h3>
+<p class="text-sm text-on-surface-variant">Engage in moderated matches with real opponents in your chosen debate format.</p>
+</div>
+<!-- Step 4 -->
+<div class="flex flex-col items-center text-center relative z-10">
+<div class="w-16 h-16 rounded-full bg-primary-fixed-dim text-primary flex items-center justify-center font-headline text-2xl font-bold mb-6 border-4 border-surface">4</div>
+<h3 class="font-headline font-bold text-xl mb-3">Deep Analysis</h3>
+<p class="text-sm text-on-surface-variant">Receive automated transcripts and logic heatmaps to refine your future performances.</p>
+</div>
+<!-- Connecting Line (hidden on mobile) -->
+<div class="hidden md:block absolute top-8 left-[12%] right-[12%] h-0.5 bg-outline-variant/30 -z-0"></div>
+</div>
+</div>
+</section>
+<!-- Core Features Bento -->
+<section class="py-24 px-8 bg-surface-container-low">
+<div class="max-w-7xl mx-auto">
+<h2 class="font-headline text-4xl font-bold mb-16 text-center">Engineered for Excellence</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- AI Bot Card -->
+<div class="md:col-span-2 bg-surface-container-lowest p-10 rounded-xl flex flex-col justify-between border-b-4 border-on-tertiary-container">
+<div>
+<span class="material-symbols-outlined text-4xl text-on-tertiary-container mb-6" data-icon="smart_toy">smart_toy</span>
+<h3 class="font-headline text-3xl font-bold mb-4">Socratic AI Training</h3>
+<p class="text-on-surface-variant text-lg leading-relaxed max-w-md">Practice 24/7 against custom-tuned AI models designed to find even the smallest logical fallacies in your reasoning.</p>
+</div>
+<div class="mt-12 flex gap-2">
+<span class="px-3 py-1 bg-surface-container text-xs font-bold rounded-lg uppercase">Inductive Reasoning</span>
+<span class="px-3 py-1 bg-surface-container text-xs font-bold rounded-lg uppercase">Dialectics</span>
+</div>
+</div>
+<!-- Matchups Card -->
+<div class="bg-primary text-white p-10 rounded-xl flex flex-col justify-center items-center text-center">
+<span class="material-symbols-outlined text-5xl mb-6 text-secondary" data-icon="groups">groups</span>
+<h3 class="font-headline text-2xl font-bold mb-4">Elite Matchups</h3>
+<p class="text-on-primary-container text-sm">Face off against global debaters in structured formats including British Parliamentary and Lincoln-Douglas.</p>
+</div>
+<!-- Skill Training -->
+<div class="bg-surface-container-highest p-10 rounded-xl border-l-4 border-secondary">
+<span class="material-symbols-outlined text-4xl text-secondary mb-6" data-icon="gavel">gavel</span>
+<h3 class="font-headline text-2xl font-bold mb-4">Skill Modules</h3>
+<ul class="space-y-4">
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary" data-icon="check_circle">check_circle</span>
+<span class="font-label text-sm">Rhetorical Flair</span>
+</li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary" data-icon="check_circle">check_circle</span>
+<span class="font-label text-sm">Evidence Synthesis</span>
+</li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary" data-icon="check_circle">check_circle</span>
+<span class="font-label text-sm">Cross-Examination</span>
+</li>
+</ul>
+</div>
+<!-- Analytics Card -->
+<div class="md:col-span-2 relative bg-surface-container-lowest rounded-xl overflow-hidden min-h-[300px]">
+<img alt="Performance chart" class="absolute inset-0 w-full h-full object-cover opacity-20" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCb7ifGbYgn7kGQrMQDnslud6TXdPgXheoN0hw4-A17IaB1Goy-9UjbVmLwx5rzD3MQquIrVJTDIPR7YmkRGdd-fTde6LzwfonDeG1Wuy3RCwLZbytri4YME_0DukhReQDBeOTPqUXJMkFlb3EzN-ElDK1zMUrLz0p9e6UfYSNNuhtU9HCdrEGZGD1LsTpKtPHaTct-CP9AiA2ai7bzxGHyGe0pIv37-gdMKFZ0a1Bg1--dXloZxwOnvYZ_5ZeFou88tVQl4eKIaUw"/>
+<div class="relative p-10 z-10 h-full flex flex-col justify-center">
+<h3 class="font-headline text-3xl font-bold mb-4">Deep Logic Analytics</h3>
+<p class="text-on-surface-variant text-lg max-w-lg">Every debate is transcribed and analyzed. Receive a heatmap of your persuasive power and logical consistency across 12 key metrics.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Social Proof Section -->
+<section class="py-24 px-8 bg-surface-container">
+<div class="max-w-7xl mx-auto">
+<h2 class="font-headline text-4xl font-bold mb-16 text-center">Trusted by the Community</h2>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Testimonial 1 -->
+<div class="bg-surface-container-lowest p-8 rounded-xl border-t-4 border-secondary shadow-sm">
+<div class="flex gap-1 text-secondary mb-4">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="italic text-on-surface mb-6">"Debate Masters has revolutionized how our team preps. The AI's ability to spot logical fallacies in real-time is unlike anything I've seen in twenty years of coaching."</p>
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-slate-200"></div>
+<div>
+<p class="font-bold">Dr. Eleanor Vance</p>
+<p class="text-xs text-outline uppercase tracking-wider">Oxford Union Head Coach</p>
+</div>
+</div>
+</div>
+<!-- Testimonial 2 -->
+<div class="bg-surface-container-lowest p-8 rounded-xl border-t-4 border-tertiary shadow-sm">
+<div class="flex gap-1 text-on-tertiary-container mb-4">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="italic text-on-surface mb-6">"The analytics provide objective feedback that was previously impossible. My students can now see exactly where their arguments lose steam and why."</p>
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-slate-200"></div>
+<div>
+<p class="font-bold">Marcus Thorne</p>
+<p class="text-xs text-outline uppercase tracking-wider">National Forensics League Director</p>
+</div>
+</div>
+</div>
+<!-- Testimonial 3 -->
+<div class="bg-surface-container-lowest p-8 rounded-xl border-t-4 border-primary shadow-sm">
+<div class="flex gap-1 text-primary mb-4">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="italic text-on-surface mb-6">"Finally, a digital space that respects the tradition of formal discourse. The matchmaking system ensures high-quality, intellectually honest competition."</p>
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-slate-200"></div>
+<div>
+<p class="font-bold">Sarah Jenkins</p>
+<p class="text-xs text-outline uppercase tracking-wider">Parliamentary Debate Champion</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Registration Section -->
+<section class="py-24 px-8 bg-surface">
+<div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+<div>
+<h2 class="font-headline text-5xl font-extrabold mb-6 leading-tight">Join the Ranks of the <span class="text-secondary">Intellectual Elite.</span></h2>
+<p class="text-on-surface-variant text-lg mb-8">Create your profile today and claim your 3-month free trial. Access the Lyceum and start your journey toward master-level discourse.</p>
+<div class="space-y-6">
+<div class="flex items-start gap-4">
+<div class="w-10 h-10 rounded-full bg-secondary-fixed flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+</div>
+<div>
+<h4 class="font-headline font-bold">Secure Verification</h4>
+<p class="text-sm text-on-surface-variant">Phone-based 2FA keeps our arena safe from bad actors and bots.</p>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<div class="w-10 h-10 rounded-full bg-tertiary-fixed flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-on-tertiary-container" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+</div>
+<div>
+<h4 class="font-headline font-bold">Provisional Membership</h4>
+<p class="text-sm text-on-surface-variant">Instant access to Silver tier features for the first 90 days.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-10 rounded-xl shadow-sm border-t-8 border-primary">
+<form class="space-y-6">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="flex flex-col gap-1">
+<label class="font-label text-xs uppercase tracking-widest text-outline">Unique Username</label>
+<input class="border-b-2 border-outline-variant focus:border-primary outline-none py-2 bg-transparent text-lg" placeholder="TheArchitect_42" type="text"/>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label text-xs uppercase tracking-widest text-outline">Email Address</label>
+<input class="border-b-2 border-outline-variant focus:border-primary outline-none py-2 bg-transparent text-lg" placeholder="scholar@lyceum.edu" type="email"/>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label text-xs uppercase tracking-widest text-outline">Phone Number (Security)</label>
+<input class="border-b-2 border-outline-variant focus:border-primary outline-none py-2 bg-transparent text-lg" placeholder="+1 (555) 000-0000" type="tel"/>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label text-xs uppercase tracking-widest text-outline">Password</label>
+<input class="border-b-2 border-outline-variant focus:border-primary outline-none py-2 bg-transparent text-lg" placeholder="••••••••" type="password"/>
+</div>
+<!-- New Security Options -->
+<div class="space-y-4 pt-2">
+<label class="font-label text-xs uppercase tracking-widest text-outline block">Security Preferences</label>
+<div class="flex items-center gap-3">
+<input checked="" class="rounded border-outline-variant text-secondary focus:ring-secondary" id="2fa_sms" type="checkbox"/>
+<label class="text-sm font-medium" for="2fa_sms">Enable 2FA via SMS (Recommended)</label>
+</div>
+<div class="flex items-center gap-3">
+<input class="rounded border-outline-variant text-secondary focus:ring-secondary" id="2fa_app" type="checkbox"/>
+<label class="text-sm font-medium" for="2fa_app">Authenticator App Backup</label>
+</div>
+<div class="flex items-center gap-3">
+<input class="rounded border-outline-variant text-secondary focus:ring-secondary" id="anonymous_mode" type="checkbox"/>
+<label class="text-sm font-medium" for="anonymous_mode">Enable Anonymous Matchmaking</label>
+</div>
+</div>
+<button class="w-full bg-primary text-white py-4 rounded-xl font-headline font-bold text-lg hover:opacity-90 transition-all">Begin My Trial</button>
+<p class="text-center text-xs text-outline">By signing up, you agree to our Ethical Conduct Guidelines.</p>
+</form>
+</div>
+</div>
+</section>
+<!-- Membership Tiers -->
+<section class="py-24 px-8 bg-surface-container">
+<div class="max-w-7xl mx-auto">
+<div class="text-center mb-16">
+<h2 class="font-headline text-4xl font-bold mb-4">Membership Tiers</h2>
+<p class="text-on-surface-variant max-w-2xl mx-auto">Choose your level of engagement. Every tier starts with a 3-month complimentary trial of our premium features.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Silver -->
+<div class="bg-surface-container-lowest p-8 rounded-xl flex flex-col hover:-translate-y-2 transition-transform">
+<span class="font-label text-xs uppercase tracking-widest text-outline mb-2">Tier I</span>
+<h3 class="font-headline text-2xl font-bold mb-6">Silver</h3>
+<div class="mb-8">
+<span class="text-4xl font-bold">$19</span><span class="text-outline">/mo</span>
+</div>
+<ul class="space-y-4 mb-10 flex-grow">
+<li class="flex items-center gap-2 text-sm"><span class="material-symbols-outlined text-green-600">check</span> AI Lobby Access</li>
+<li class="flex items-center gap-2 text-sm"><span class="material-symbols-outlined text-green-600">check</span> 5 Rated Matches/mo</li>
+<li class="flex items-center gap-2 text-sm"><span class="material-symbols-outlined text-green-600">check</span> Basic Analytics</li>
+</ul>
+<button class="w-full border-2 border-outline-variant py-3 rounded-xl font-bold hover:bg-surface-container-low transition-colors">Select Tier</button>
+</div>
+<!-- Gold -->
+<div class="bg-surface-container-lowest p-8 rounded-xl flex flex-col relative border-2 border-secondary shadow-lg hover:-translate-y-2 transition-transform">
+<div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-secondary text-white px-4 py-1 rounded-full text-xs font-bold uppercase">Most Popular</div>
+<span class="font-label text-xs uppercase tracking-widest text-outline mb-2">Tier II</span>
+<h3 class="font-headline text-2xl font-bold mb-6 text-secondary">Gold</h3>
+<div class="mb-8">
+<span class="text-4xl font-bold">$49</span><span class="text-outline">/mo</span>
+</div>
+<ul class="space-y-4 mb-10 flex-grow">
+<li class="flex items-center gap-2 text-sm font-bold"><span class="material-symbols-outlined text-secondary">check</span> Unlimited AI Bots</li>
+<li class="flex items-center gap-2 text-sm font-bold"><span class="material-symbols-outlined text-secondary">check</span> Unlimited Matchups</li>
+<li class="flex items-center gap-2 text-sm"><span class="material-symbols-outlined text-secondary">check</span> Advanced Metrics</li>
+<li class="flex items-center gap-2 text-sm"><span class="material-symbols-outlined text-secondary">check</span> Priority Lobbying</li>
+</ul>
+<button class="w-full bg-secondary text-white py-3 rounded-xl font-bold hover:opacity-90 transition-all">Select Tier</button>
+</div>
+<!-- Platinum -->
+<div class="bg-surface-container-lowest p-8 rounded-xl flex flex-col hover:-translate-y-2 transition-transform">
+<span class="font-label text-xs uppercase tracking-widest text-outline mb-2">Tier III</span>
+<h3 class="font-headline text-2xl font-bold mb-6">Platinum</h3>
+<div class="mb-8">
+<span class="text-4xl font-bold">$99</span><span class="text-outline">/mo</span>
+</div>
+<ul class="space-y-4 mb-10 flex-grow">
+<li class="flex items-center gap-2 text-sm"><span class="material-symbols-outlined text-on-tertiary-container">check</span> Everything in Gold</li>
+<li class="flex items-center gap-2 text-sm"><span class="material-symbols-outlined text-on-tertiary-container">check</span> 1:1 Coach Review</li>
+<li class="flex items-center gap-2 text-sm"><span class="material-symbols-outlined text-on-tertiary-container">check</span> Recorded Archives</li>
+<li class="flex items-center gap-2 text-sm"><span class="material-symbols-outlined text-on-tertiary-container">check</span> Custom HUD Themes</li>
+</ul>
+<button class="w-full border-2 border-outline-variant py-3 rounded-xl font-bold hover:bg-surface-container-low transition-colors">Select Tier</button>
+</div>
+<!-- Diamond -->
+<div class="bg-primary text-white p-8 rounded-xl flex flex-col hover:-translate-y-2 transition-transform">
+<span class="font-label text-xs uppercase tracking-widest text-on-primary-container mb-2">Tier IV</span>
+<h3 class="font-headline text-2xl font-bold mb-6 text-tertiary-fixed">Diamond</h3>
+<div class="mb-8">
+<span class="text-4xl font-bold">$249</span><span class="text-on-primary-container">/mo</span>
+</div>
+<ul class="space-y-4 mb-10 flex-grow">
+<li class="flex items-center gap-2 text-sm"><span class="material-symbols-outlined text-tertiary-fixed">check</span> Private Lyceum Room</li>
+<li class="flex items-center gap-2 text-sm"><span class="material-symbols-outlined text-tertiary-fixed">check</span> Tournament Hosting</li>
+<li class="flex items-center gap-2 text-sm"><span class="material-symbols-outlined text-tertiary-fixed">check</span> API Access</li>
+<li class="flex items-center gap-2 text-sm"><span class="material-symbols-outlined text-tertiary-fixed">check</span> White-glove Support</li>
+</ul>
+<button class="w-full bg-white text-primary py-3 rounded-xl font-bold hover:opacity-90 transition-all">Contact Sales</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="w-full py-12 px-8 flex flex-col md:flex-row justify-between items-center gap-6 bg-black dark:bg-slate-950">
+<div class="flex flex-col gap-2">
+<span class="font-manrope font-bold text-[#944a00] text-2xl">Debate Masters</span>
+<p class="font-inter text-xs tracking-wide uppercase text-slate-400">© 2024 Debate Masters. The Modern Lyceum.</p>
+</div>
+<div class="flex flex-wrap justify-center gap-8">
+<a class="font-inter text-xs tracking-wide uppercase text-slate-400 hover:text-[#289291] transition-colors" href="#">Privacy Policy</a>
+<a class="font-inter text-xs tracking-wide uppercase text-slate-400 hover:text-[#289291] transition-colors" href="#">Terms of Service</a>
+<a class="font-inter text-xs tracking-wide uppercase text-slate-400 hover:text-[#289291] transition-colors" href="#">Ethical Conduct</a>
+<a class="font-inter text-xs tracking-wide uppercase text-slate-400 hover:text-[#289291] transition-colors" href="#">Community Guidelines</a>
+</div>
+<div class="flex gap-4">
+<div class="w-8 h-8 rounded-full bg-slate-900 flex items-center justify-center text-white hover:bg-secondary transition-colors cursor-pointer">
+<span class="material-symbols-outlined text-sm" data-icon="public">public</span>
+</div>
+<div class="w-8 h-8 rounded-full bg-slate-900 flex items-center justify-center text-white hover:bg-secondary transition-colors cursor-pointer">
+<span class="material-symbols-outlined text-sm" data-icon="school">school</span>
+</div>
+</div>
+</footer>
+</body></html>

@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Membership &amp; Pricing - Debate Masters</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-container": "#663100",
+                        "on-secondary-fixed-variant": "#713700",
+                        "surface-container-lowest": "#ffffff",
+                        "surface": "#f2fbfd",
+                        "on-secondary-fixed": "#301400",
+                        "on-surface": "#141d1f",
+                        "primary-container": "#101b30",
+                        "error": "#ba1a1a",
+                        "inverse-on-surface": "#e9f2f5",
+                        "surface-variant": "#dbe4e6",
+                        "primary": "#000000",
+                        "on-primary-fixed": "#101b30",
+                        "on-error": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "inverse-surface": "#293234",
+                        "secondary-fixed-dim": "#ffb783",
+                        "secondary-fixed": "#ffdcc5",
+                        "on-primary-container": "#79849d",
+                        "on-tertiary": "#ffffff",
+                        "surface-tint": "#545e76",
+                        "surface-bright": "#f2fbfd",
+                        "on-tertiary-container": "#289291",
+                        "secondary": "#944a00",
+                        "on-tertiary-fixed": "#002020",
+                        "inverse-primary": "#bbc6e2",
+                        "surface-container-high": "#e1eaec",
+                        "tertiary": "#000000",
+                        "surface-container-highest": "#dbe4e6",
+                        "on-surface-variant": "#44474c",
+                        "secondary-container": "#fc8f34",
+                        "outline-variant": "#c4c6cc",
+                        "on-error-container": "#93000a",
+                        "on-primary-fixed-variant": "#3c475d",
+                        "tertiary-fixed-dim": "#76d6d5",
+                        "tertiary-container": "#002020",
+                        "surface-container-low": "#ecf5f7",
+                        "surface-dim": "#d2dcde",
+                        "background": "#f2fbfd",
+                        "primary-fixed": "#d7e2ff",
+                        "primary-fixed-dim": "#bbc6e2",
+                        "outline": "#74777d",
+                        "on-background": "#141d1f",
+                        "on-tertiary-fixed-variant": "#004f4f",
+                        "on-primary": "#ffffff",
+                        "surface-container": "#e6eff2",
+                        "error-container": "#ffdad6",
+                        "tertiary-fixed": "#93f2f2"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        .glass-hud {
+            background: rgba(219, 228, 230, 0.6);
+            backdrop-filter: blur(10px);
+        }
+        .toggle-checkbox:checked {
+            right: 0;
+            border-color: #944a00;
+        }
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: #944a00;
+        }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-8 h-16 bg-[#f2fbfd] dark:bg-slate-950 transition-colors duration-200">
+<div class="text-2xl font-black tracking-tighter text-black dark:text-white font-headline">Debate Masters</div>
+<nav class="hidden md:flex gap-8 items-center">
+<a class="font-manrope tracking-tight font-bold text-lg text-slate-500 dark:text-slate-400 hover:text-black dark:hover:text-white transition-colors duration-200" href="#">Lobby</a>
+<a class="font-manrope tracking-tight font-bold text-lg text-slate-500 dark:text-slate-400 hover:text-black dark:hover:text-white transition-colors duration-200" href="#">Arena</a>
+<a class="font-manrope tracking-tight font-bold text-lg text-black dark:text-white border-b-2 border-[#944a00] pb-1" href="#">Pricing</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="px-5 py-2 font-headline font-bold text-on-surface hover:bg-slate-100 transition-colors">Login</button>
+<button class="px-6 py-2 bg-primary text-on-primary rounded-xl font-headline font-bold hover:opacity-90 active:scale-95 transition-all">Sign Up</button>
+</div>
+</header>
+<main class="pt-32 pb-24 px-6 md:px-12 max-w-7xl mx-auto">
+<!-- Hero Section -->
+<section class="mb-16 text-center md:text-left relative">
+<div class="grid md:grid-cols-2 gap-12 items-center">
+<div>
+<h1 class="font-headline text-6xl md:text-7xl font-extrabold tracking-tighter mb-6 leading-none">
+                    Elevate Your <span class="text-secondary italic">Intellect.</span>
+</h1>
+<p class="text-on-surface-variant text-xl max-w-lg mb-8 leading-relaxed">
+                    Join the modern Lyceum. Choose a tier that matches your ambition and gain access to the world's most sophisticated debating arena.
+                </p>
+<div class="inline-flex items-center gap-4 p-4 bg-secondary-container/20 rounded-xl border border-secondary/20">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">stars</span>
+<p class="font-headline font-bold text-on-secondary-container">3-month free trial with Silver membership</p>
+</div>
+</div>
+<div class="hidden md:block relative h-64 overflow-hidden rounded-xl">
+<img alt="Academic Library" class="w-full h-full object-cover" data-alt="Interior of a sunlit classical library with tall shelves filled with leather-bound books and long wooden study tables" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDybjAnGRv7UpVM9mEeE2_94kt6rUrXkjMcIb3td0XOD4KS0UgiV9rtZhVBR2tbfbTi96JYm7XvGzGSKpPZKC5HdGf2hYmJV1wArbWhOjYEwn_09rLWetnkETtMDBlaSH7ukA42yXZSOyozjdpww2hO_WR9uk4CzdIQRpQzO4AVvdZ8YBYzOoP5vHAWZEdznOPEvFjgUT-wFMaXRH5HrXQhlRsqAIIfq7aSy6b9Q8S0u4Rw9FYN1yJmqcipuUxUVHT8hcw7AvzwhaY"/>
+<div class="absolute inset-0 bg-gradient-to-tr from-primary-container/40 to-transparent"></div>
+</div>
+</div>
+</section>
+<!-- Billing Toggle -->
+<div class="flex items-center justify-center gap-4 mb-12">
+<span class="font-headline font-bold text-on-surface-variant">Monthly</span>
+<div class="relative inline-block w-14 h-8 align-middle select-none transition duration-200 ease-in">
+<input class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer top-1 left-1 transition-all duration-300 ease-in-out border-gray-300" id="billing-toggle" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-8 rounded-full bg-gray-300 cursor-pointer transition-colors duration-300" for="billing-toggle"></label>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-headline font-bold text-on-surface">Annual</span>
+<span class="bg-secondary/10 text-secondary px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-tight">Save 20%</span>
+</div>
+</div>
+<!-- Pricing Cards -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-24">
+<!-- Silver -->
+<div class="bg-surface-container-lowest p-8 rounded-xl flex flex-col border border-outline-variant/10 hover:shadow-2xl transition-all">
+<div class="mb-6">
+<h3 class="font-headline font-bold text-xl uppercase tracking-widest text-on-surface-variant">Silver</h3>
+<div class="mt-4 flex items-baseline">
+<span class="text-4xl font-extrabold font-headline">$0</span>
+<span class="text-on-surface-variant ml-2">/month</span>
+</div>
+<p class="mt-2 text-sm text-secondary font-bold">Includes 3-month free trial</p>
+</div>
+<ul class="space-y-4 mb-8 flex-grow">
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-tertiary text-sm mt-1">check_circle</span>
+<span class="text-sm">Limited Ad-support</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-tertiary text-sm mt-1">check_circle</span>
+<span class="text-sm">5 puzzles per day</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-tertiary text-sm mt-1">check_circle</span>
+<span class="text-sm">Weekly instruction sessions</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-tertiary text-sm mt-1">check_circle</span>
+<span class="text-sm text-on-surface-variant/50 line-through">Custom Avatar</span>
+</li>
+</ul>
+<button class="w-full py-3 border border-outline-variant rounded-xl font-headline font-bold hover:bg-surface-container transition-colors">Start Trial</button>
+</div>
+<!-- Gold -->
+<div class="bg-primary text-on-primary p-8 rounded-xl flex flex-col transform md:-translate-y-4 shadow-xl relative overflow-hidden">
+<div class="absolute top-0 right-0 p-2 bg-secondary text-on-secondary text-[10px] font-bold uppercase tracking-tighter">Most Popular</div>
+<div class="mb-6">
+<h3 class="font-headline font-bold text-xl uppercase tracking-widest text-on-primary-container">Gold</h3>
+<div class="mt-4 flex items-baseline">
+<span class="text-4xl font-extrabold font-headline">$19</span>
+<span class="text-on-primary-container ml-2">/month</span>
+</div>
+</div>
+<ul class="space-y-4 mb-8 flex-grow">
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary text-sm mt-1" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="text-sm">No Third-party Ads</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary text-sm mt-1" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="text-sm">Unlimited daily puzzles</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary text-sm mt-1" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="text-sm">Daily instruction frequency</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary text-sm mt-1" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="text-sm">Basic Avatar Customizer</span>
+</li>
+</ul>
+<button class="w-full py-3 bg-secondary text-on-secondary rounded-xl font-headline font-bold hover:opacity-90 transition-opacity">Select Gold</button>
+</div>
+<!-- Platinum -->
+<div class="bg-surface-container-lowest p-8 rounded-xl flex flex-col border border-outline-variant/10">
+<div class="mb-6">
+<h3 class="font-headline font-bold text-xl uppercase tracking-widest text-on-surface-variant">Platinum</h3>
+<div class="mt-4 flex items-baseline">
+<span class="text-4xl font-extrabold font-headline">$49</span>
+<span class="text-on-surface-variant ml-2">/month</span>
+</div>
+</div>
+<ul class="space-y-4 mb-8 flex-grow">
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-tertiary text-sm mt-1">check_circle</span>
+<span class="text-sm">Ad-free Experience</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-tertiary text-sm mt-1">check_circle</span>
+<span class="text-sm">Priority matchmaking</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-tertiary text-sm mt-1">check_circle</span>
+<span class="text-sm">Real-time coaching tools</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-tertiary text-sm mt-1">check_circle</span>
+<span class="text-sm">Full Avatar Suite</span>
+</li>
+</ul>
+<button class="w-full py-3 border border-outline-variant rounded-xl font-headline font-bold hover:bg-surface-container transition-colors">Select Platinum</button>
+</div>
+<!-- Diamond -->
+<div class="bg-surface-container-lowest p-8 rounded-xl flex flex-col border-2 border-primary">
+<div class="mb-6">
+<h3 class="font-headline font-bold text-xl uppercase tracking-widest text-on-surface-variant">Diamond</h3>
+<div class="mt-4 flex items-baseline">
+<span class="text-4xl font-extrabold font-headline">$99</span>
+<span class="text-on-surface-variant ml-2">/month</span>
+</div>
+</div>
+<ul class="space-y-4 mb-8 flex-grow">
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-tertiary text-sm mt-1">verified</span>
+<span class="text-sm font-bold">10 Tournament Tickets</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-tertiary text-sm mt-1">check_circle</span>
+<span class="text-sm">1-on-1 Grandmaster mentor</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-tertiary text-sm mt-1">check_circle</span>
+<span class="text-sm">Priority Tournament Entry</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-tertiary text-sm mt-1">check_circle</span>
+<span class="text-sm">All Exclusive Items</span>
+</li>
+</ul>
+<button class="w-full py-3 bg-primary text-on-primary rounded-xl font-headline font-bold hover:bg-slate-800 transition-colors">Select Diamond</button>
+</div>
+</div>
+<!-- Comparison Table -->
+<section class="mt-12 bg-surface-container-low rounded-xl p-8 md:p-12 overflow-x-auto">
+<h2 class="font-headline text-3xl font-bold mb-10">Detailed Feature Comparison</h2>
+<table class="w-full text-left border-collapse min-w-[800px]">
+<thead>
+<tr class="border-b border-outline-variant/30">
+<th class="py-6 font-headline font-bold text-on-surface-variant">Features</th>
+<th class="py-6 font-headline font-bold text-center">Silver</th>
+<th class="py-6 font-headline font-bold text-center">Gold</th>
+<th class="py-6 font-headline font-bold text-center">Platinum</th>
+<th class="py-6 font-headline font-bold text-center">Diamond</th>
+</tr>
+</thead>
+<tbody>
+<tr class="border-b border-outline-variant/10">
+<td class="py-5 font-medium">Ads</td>
+<td class="py-5 text-center text-sm">Ad-supported</td>
+<td class="py-5 text-center text-sm font-bold">No Third-party</td>
+<td class="py-5 text-center text-sm font-bold">Pure Ad-free</td>
+<td class="py-5 text-center text-sm font-bold">Pure Ad-free</td>
+</tr>
+<tr class="border-b border-outline-variant/10">
+<td class="py-5 font-medium">Puzzles Per Day</td>
+<td class="py-5 text-center text-sm">5</td>
+<td class="py-5 text-center text-sm">Unlimited</td>
+<td class="py-5 text-center text-sm">Unlimited</td>
+<td class="py-5 text-center text-sm">Unlimited</td>
+</tr>
+<tr class="border-b border-outline-variant/10">
+<td class="py-5 font-medium">Instruction Frequency</td>
+<td class="py-5 text-center text-sm">Weekly</td>
+<td class="py-5 text-center text-sm">Daily</td>
+<td class="py-5 text-center text-sm">Live Access</td>
+<td class="py-5 text-center text-sm">On-demand</td>
+</tr>
+<tr class="border-b border-outline-variant/10">
+<td class="py-5 font-medium">Tournament Priority</td>
+<td class="py-5 text-center text-sm">Standard</td>
+<td class="py-5 text-center text-sm">Standard</td>
+<td class="py-5 text-center text-sm font-bold">High</td>
+<td class="py-5 text-center text-sm font-bold text-secondary">Immediate</td>
+</tr>
+<tr class="border-b border-outline-variant/10">
+<td class="py-5 font-medium">Custom Avatars</td>
+<td class="py-5 text-center text-sm">None</td>
+<td class="py-5 text-center text-sm">Basic</td>
+<td class="py-5 text-center text-sm">Full Unlock</td>
+<td class="py-5 text-center text-sm font-bold">Exclusive Items</td>
+</tr>
+<tr class="border-b border-outline-variant/10">
+<td class="py-5 font-medium">Review Limits</td>
+<td class="py-5 text-center text-sm">Last 3 Debates</td>
+<td class="py-5 text-center text-sm">Last 50 Debates</td>
+<td class="py-5 text-center text-sm">Full History</td>
+<td class="py-5 text-center text-sm">Full History</td>
+</tr>
+<tr>
+<td class="py-5 font-medium">Tournament Tickets</td>
+<td class="py-5 text-center text-sm">—</td>
+<td class="py-5 text-center text-sm">—</td>
+<td class="py-5 text-center text-sm">2 per Month</td>
+<td class="py-5 text-center text-sm font-bold text-secondary">10 per Month</td>
+</tr>
+</tbody>
+</table>
+</section>
+<!-- FAQ Section -->
+<section class="mt-24">
+<h2 class="font-headline text-3xl font-bold mb-12 text-center">Frequently Asked Questions</h2>
+<div class="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+<div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant/10">
+<h4 class="font-headline font-bold text-lg mb-3">Can I change plans later?</h4>
+<p class="text-on-surface-variant text-sm leading-relaxed">Yes, you can upgrade or downgrade your plan at any time from your account settings. Upgrades take effect immediately.</p>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant/10">
+<h4 class="font-headline font-bold text-lg mb-3">What are "puzzles"?</h4>
+<p class="text-on-surface-variant text-sm leading-relaxed">Puzzles are logic and rhetoric exercises designed to improve your argument construction speed and fallacy detection.</p>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant/10">
+<h4 class="font-headline font-bold text-lg mb-3">Is there a student discount?</h4>
+<p class="text-on-surface-variant text-sm leading-relaxed">We offer special academic pricing for verified students and debate coaches. Contact our support team for details.</p>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant/10">
+<h4 class="font-headline font-bold text-lg mb-3">How do tournament tickets work?</h4>
+<p class="text-on-surface-variant text-sm leading-relaxed">Tickets grant you entry into officially sanctioned Debate Masters tournaments with prize pools. They roll over each month.</p>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-12 px-8 flex flex-col md:flex-row justify-between items-center gap-6 bg-black text-white">
+<div class="font-manrope font-bold text-[#944a00] text-xl">Debate Masters</div>
+<div class="flex flex-wrap justify-center gap-6">
+<a class="font-inter text-xs tracking-wide uppercase text-slate-400 hover:text-[#289291] transition-colors" href="#">Privacy Policy</a>
+<a class="font-inter text-xs tracking-wide uppercase text-slate-400 hover:text-[#289291] transition-colors" href="#">Terms of Service</a>
+<a class="font-inter text-xs tracking-wide uppercase text-slate-400 hover:text-[#289291] transition-colors" href="#">Ethical Conduct</a>
+<a class="font-inter text-xs tracking-wide uppercase text-slate-400 hover:text-[#289291] transition-colors" href="#">Community Guidelines</a>
+</div>
+<p class="font-inter text-xs tracking-wide uppercase text-slate-400">© 2024 Debate Masters. The Modern Lyceum.</p>
+</footer>
+</body></html>

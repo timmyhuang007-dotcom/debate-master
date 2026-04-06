@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Membership Tiers | Debate Masters</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,700;1,400;1,700&amp;family=Manrope:wght@400;500;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-container-highest": "#d7e4ec",
+              "secondary-fixed": "#d4e5ef",
+              "secondary": "#506169",
+              "surface-dim": "#cfdce4",
+              "on-secondary-fixed-variant": "#394951",
+              "on-background": "#111d23",
+              "tertiary-container": "#c8a900",
+              "primary-fixed-dim": "#bdc2ff",
+              "surface-container-lowest": "#ffffff",
+              "secondary-container": "#d1e2ec",
+              "on-tertiary-container": "#4b3e00",
+              "surface-bright": "#f4faff",
+              "primary-container": "#1a237e",
+              "inverse-primary": "#bdc2ff",
+              "surface-container-low": "#e9f6fd",
+              "tertiary-fixed": "#ffe16d",
+              "outline-variant": "#c6c5d4",
+              "secondary-fixed-dim": "#b8c9d3",
+              "surface-variant": "#d7e4ec",
+              "inverse-on-surface": "#e6f3fb",
+              "primary": "#000666",
+              "on-tertiary-fixed-variant": "#544600",
+              "on-tertiary": "#ffffff",
+              "on-surface-variant": "#454652",
+              "on-primary": "#ffffff",
+              "outline": "#767683",
+              "tertiary-fixed-dim": "#e9c400",
+              "background": "#f4faff",
+              "on-secondary-fixed": "#0d1e25",
+              "surface-container-high": "#ddeaf2",
+              "on-secondary-container": "#55656d",
+              "on-primary-fixed": "#000767",
+              "error-container": "#ffdad6",
+              "surface": "#f4faff",
+              "on-secondary": "#ffffff",
+              "on-primary-container": "#8690ee",
+              "surface-container": "#e3f0f8",
+              "on-surface": "#111d23",
+              "primary-fixed": "#e0e0ff",
+              "on-error": "#ffffff",
+              "tertiary": "#705d00",
+              "on-tertiary-fixed": "#221b00",
+              "on-error-container": "#93000a",
+              "inverse-surface": "#263238",
+              "surface-tint": "#4c56af",
+              "on-primary-fixed-variant": "#343d96",
+              "error": "#ba1a1a"
+            },
+            fontFamily: {
+              "headline": ["Newsreader", "serif"],
+              "body": ["Manrope", "sans-serif"],
+              "label": ["Manrope", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        /* Minecraft-inspired subtle background pattern overlay */
+        .pixel-overlay {
+            background-image: 
+                linear-gradient(45deg, rgba(0,6,102,0.02) 25%, transparent 25%), 
+                linear-gradient(-45deg, rgba(0,6,102,0.02) 25%, transparent 25%), 
+                linear-gradient(45deg, transparent 75%, rgba(0,6,102,0.02) 75%), 
+                linear-gradient(-45deg, transparent 75%, rgba(0,6,102,0.02) 75%);
+            background-size: 40px 40px;
+            background-position: 0 0, 0 20px, 20px -20px, -20px 0px;
+        }
+    </style>
+</head>
+<body class="font-body bg-background text-on-background min-h-screen flex flex-col relative overflow-x-hidden">
+<!-- Minecraft Style Dynamic Background -->
+<div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+<div class="absolute inset-0 bg-surface"></div>
+<!-- Hero background image with data-alt -->
+<div class="absolute inset-0 opacity-20 scale-110" data-alt="Abstract pixelated blocks representing a vast landscape in cool blues and deep indigo with soft morning light fog" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDSkcTDo6L5nSVqTZA7z84T17XWCcwGtNZjQ5m5ydX-zEdCVhvUOHgzVHmc4v1kfUJHVeVB_4JtiJY7iAdDLRoptbOpL8X6TN5lsjHxGzbiuBm9KVKrGKaZv76rell5nK9qHxi5bgSGR8bA68tyn2DDMMiWMlRUplNriVqeWIfUmWgXg1pNyPKtzoffaT2i-Em1CEVDIz9fbQYNV9OHVRdwb8UAzFIu8tRlLokH6sAQTLcPWD8oeOVXhRad6W3kC1pSuhFMAMp7BT0S'); background-size: cover; background-position: center;">
+</div>
+<div class="absolute inset-0 pixel-overlay"></div>
+</div>
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full flex justify-between items-center px-8 py-4 bg-surface/70 backdrop-blur-md z-50 shadow-xl shadow-indigo-900/5">
+<div class="flex items-center gap-2">
+<span class="text-2xl font-serif italic font-bold text-indigo-900">Debate Masters</span>
+</div>
+<nav class="hidden md:flex items-center space-x-8">
+<a class="text-slate-600 hover:text-indigo-900 transition-colors" href="#">Dashboard</a>
+<a class="text-slate-600 hover:text-indigo-900 transition-colors" href="#">Tournaments</a>
+<a class="text-slate-600 hover:text-indigo-900 transition-colors" href="#">Skills</a>
+</nav>
+<div class="flex items-center space-x-6">
+<div class="relative hidden lg:block">
+<input class="bg-surface-container-highest border-none rounded-sm px-4 py-2 text-sm focus:ring-2 focus:ring-primary focus:outline-none w-64" placeholder="Search debates..." type="text"/>
+</div>
+<div class="flex items-center space-x-4">
+<button class="text-indigo-900 hover:bg-slate-100 p-2 rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="text-indigo-900 hover:bg-slate-100 p-2 rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+</button>
+</div>
+</div>
+</header>
+<main class="flex-grow pt-32 pb-20 px-6 max-w-7xl mx-auto w-full">
+<!-- Hero Section -->
+<section class="mb-20 text-center md:text-left relative">
+<h1 class="font-headline text-5xl md:text-7xl font-bold text-primary mb-6 tracking-tighter max-w-3xl leading-none">
+                Elevate Your <span class="italic text-tertiary">Discourse.</span>
+</h1>
+<p class="text-lg text-secondary max-w-2xl mb-8 leading-relaxed">
+                Choose a membership tier that matches your competitive spirit. Gain exclusive access to elite tournaments, daily analytical puzzles, and the prestigious halls of the Modern Lyceum.
+            </p>
+<div class="absolute -left-12 top-0 w-1 h-full bg-tertiary opacity-20 hidden md:block"></div>
+</section>
+<!-- Pricing Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+<!-- Silver Tier -->
+<div class="bg-surface-container-lowest glass-panel p-8 flex flex-col h-full border-t-4 border-secondary-fixed transition-transform duration-300 hover:-translate-y-2">
+<div class="mb-8">
+<span class="px-3 py-1 bg-secondary-fixed text-on-secondary-fixed text-xs font-bold tracking-widest uppercase rounded-sm">Silver</span>
+<h2 class="font-headline text-4xl font-bold text-primary mt-4">$19<span class="text-sm font-sans font-normal text-secondary">/mo</span></h2>
+</div>
+<div class="space-y-4 mb-10 flex-grow">
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-tertiary text-lg" data-icon="extension">extension</span>
+<p class="text-sm">5 Daily Puzzles</p>
+</div>
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-tertiary text-lg" data-icon="confirmation_number">confirmation_number</span>
+<p class="text-sm">1 Tournament Ticket</p>
+</div>
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-tertiary text-lg" data-icon="history">history</span>
+<p class="text-sm">30-day History</p>
+</div>
+</div>
+<button class="w-full py-3 bg-primary text-on-primary font-bold rounded-sm hover:brightness-110 transition-all">Select Silver</button>
+</div>
+<!-- Gold Tier -->
+<div class="bg-surface-container-lowest glass-panel p-8 flex flex-col h-full border-t-4 border-tertiary transition-transform duration-300 hover:-translate-y-2 relative">
+<div class="absolute -top-3 right-4 bg-tertiary text-on-tertiary px-3 py-1 text-[10px] font-bold tracking-tighter uppercase">Popular Choice</div>
+<div class="mb-8">
+<span class="px-3 py-1 bg-tertiary-fixed text-on-tertiary-fixed text-xs font-bold tracking-widest uppercase rounded-sm">Gold</span>
+<h2 class="font-headline text-4xl font-bold text-primary mt-4">$49<span class="text-sm font-sans font-normal text-secondary">/mo</span></h2>
+</div>
+<div class="space-y-4 mb-10 flex-grow">
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-tertiary text-lg" data-icon="extension">extension</span>
+<p class="text-sm font-bold">15 Daily Puzzles</p>
+</div>
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-tertiary text-lg" data-icon="confirmation_number">confirmation_number</span>
+<p class="text-sm font-bold">5 Tournament Tickets</p>
+</div>
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-tertiary text-lg" data-icon="military_tech">military_tech</span>
+<p class="text-sm">Custom Profile Medals</p>
+</div>
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-tertiary text-lg" data-icon="group">group</span>
+<p class="text-sm">Elite Club Access</p>
+</div>
+</div>
+<button class="w-full py-3 bg-tertiary-container text-on-tertiary-container font-bold rounded-sm hover:brightness-110 transition-all">Select Gold</button>
+</div>
+<!-- Platinum Tier -->
+<div class="bg-surface-container-lowest glass-panel p-8 flex flex-col h-full border-t-4 border-outline-variant transition-transform duration-300 hover:-translate-y-2">
+<div class="mb-8">
+<span class="px-3 py-1 bg-surface-variant text-on-surface-variant text-xs font-bold tracking-widest uppercase rounded-sm border border-outline-variant/20">Platinum</span>
+<h2 class="font-headline text-4xl font-bold text-primary mt-4">$99<span class="text-sm font-sans font-normal text-secondary">/mo</span></h2>
+</div>
+<div class="space-y-4 mb-10 flex-grow">
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-tertiary text-lg" data-icon="extension">extension</span>
+<p class="text-sm">Unlimited Puzzles</p>
+</div>
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-tertiary text-lg" data-icon="confirmation_number">confirmation_number</span>
+<p class="text-sm">15 Tournament Tickets</p>
+</div>
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-tertiary text-lg" data-icon="verified_user">verified_user</span>
+<p class="text-sm">Priority Matchmaking</p>
+</div>
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-tertiary text-lg" data-icon="school">school</span>
+<p class="text-sm">Masterclass Seminars</p>
+</div>
+</div>
+<button class="w-full py-3 bg-primary text-on-primary font-bold rounded-sm hover:brightness-110 transition-all">Select Platinum</button>
+</div>
+<!-- Diamond Tier -->
+<div class="bg-primary p-8 flex flex-col h-full border-t-4 border-primary-fixed transition-transform duration-300 hover:-translate-y-2 text-on-primary">
+<div class="mb-8">
+<span class="px-3 py-1 bg-primary-fixed text-on-primary-fixed text-xs font-bold tracking-widest uppercase rounded-sm">Diamond</span>
+<h2 class="font-headline text-4xl font-bold text-on-primary mt-4">$149<span class="text-sm font-sans font-normal opacity-70">/mo</span></h2>
+</div>
+<div class="space-y-4 mb-10 flex-grow">
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-tertiary-fixed text-lg" data-icon="all_inclusive">all_inclusive</span>
+<p class="text-sm font-bold">Infinite Everything</p>
+</div>
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-tertiary-fixed text-lg" data-icon="diamond">diamond</span>
+<p class="text-sm">Pro Tournament Pass</p>
+</div>
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-tertiary-fixed text-lg" data-icon="psychology">psychology</span>
+<p class="text-sm">1-on-1 Coaching Session</p>
+</div>
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-tertiary-fixed text-lg" data-icon="stadium">stadium</span>
+<p class="text-sm">Hall of Fame Induction</p>
+</div>
+</div>
+<button class="w-full py-3 bg-tertiary-fixed text-on-tertiary-fixed font-bold rounded-sm hover:brightness-110 transition-all">Claim Diamond</button>
+</div>
+</div>
+<!-- Asymmetric Detail Section -->
+<section class="mt-32 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+<div class="lg:col-span-7 order-2 lg:order-1">
+<div class="relative p-1 bg-surface-container-highest rounded-xl overflow-hidden shadow-2xl">
+<img class="w-full rounded-lg" data-alt="Modern high-tech debate arena with holographic interfaces, blue neon lighting, and tiered seating in a cinematic scholarly setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAv88ZTfBulG0GR-vMKuuLPSkuTN7m2rrDc2N7TU_S5Z_gGuC1ZnNYKb0T7v_aJXUDA_D8LXiWJ2i8F-F4YV2NL6IH0xnRHi0I-NokHtLJhMeEHyAl87hIdB9uTq80PwKTtyP7ywULYFXiQp818krbnPoszVma8c11I47mmpK2VHcUjpHOSDOPA1xNiE9Ow6OWlKavwuI_UqMjXsxFTyW9LaSopf7jhFXF-wjyTOZg1kBhEuORaftYQACVJ8FSEI7yplbQi0W27L5bN"/>
+<div class="absolute bottom-6 left-6 right-6 p-6 glass-panel rounded-lg">
+<h3 class="font-headline text-2xl font-bold text-primary mb-2">The Proving Grounds</h3>
+<p class="text-sm text-secondary">Tournament tickets grant you entry to live-streamed debates where your rhetoric is judged by our expert council and community peers.</p>
+</div>
+</div>
+</div>
+<div class="lg:col-span-5 order-1 lg:order-2">
+<h2 class="font-headline text-4xl font-bold text-primary mb-6 leading-tight">Why Upgrade to <span class="italic">Gold?</span></h2>
+<div class="space-y-6">
+<div class="flex gap-4">
+<div class="mt-1 h-8 w-8 flex-shrink-0 bg-tertiary-fixed rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary text-sm" data-icon="bolt">bolt</span>
+</div>
+<div>
+<h4 class="font-bold text-indigo-900">Triple the Intellect</h4>
+<p class="text-sm text-secondary">15 daily puzzles instead of 5 means faster cognitive growth and ranking climbs.</p>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="mt-1 h-8 w-8 flex-shrink-0 bg-tertiary-fixed rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary text-sm" data-icon="trophy">trophy</span>
+</div>
+<div>
+<h4 class="font-bold text-indigo-900">Competitive Edge</h4>
+<p class="text-sm text-secondary">5 tournament tickets monthly allow you to maintain a consistent competitive presence in the leagues.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-8 mt-auto bg-slate-50 border-t border-slate-200/20">
+<div class="w-full flex flex-col md:flex-row justify-between items-center px-12 gap-6">
+<div class="text-slate-500 font-sans text-xs uppercase tracking-widest">
+                © 2024 Debate Masters. All rights reserved.
+            </div>
+<div class="flex flex-wrap justify-center gap-8">
+<a class="text-slate-500 hover:text-amber-600 font-sans text-xs uppercase tracking-widest underline underline-offset-4" href="#">Terms of Service</a>
+<a class="text-slate-500 hover:text-amber-600 font-sans text-xs uppercase tracking-widest underline underline-offset-4" href="#">Privacy Policy</a>
+<a class="text-slate-500 hover:text-amber-600 font-sans text-xs uppercase tracking-widest underline underline-offset-4" href="#">Contact Support</a>
+<a class="text-slate-500 hover:text-amber-600 font-sans text-xs uppercase tracking-widest underline underline-offset-4" href="#">Community Guidelines</a>
+</div>
+</div>
+</footer>
+</body></html>

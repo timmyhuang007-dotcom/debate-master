@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Debate Arena | Debate Masters</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-container": "#663100",
+                        "on-secondary-fixed-variant": "#713700",
+                        "surface-container-lowest": "#ffffff",
+                        "surface": "#f2fbfd",
+                        "on-secondary-fixed": "#301400",
+                        "on-surface": "#141d1f",
+                        "primary-container": "#101b30",
+                        "error": "#ba1a1a",
+                        "inverse-on-surface": "#e9f2f5",
+                        "surface-variant": "#dbe4e6",
+                        "primary": "#000000",
+                        "on-primary-fixed": "#101b30",
+                        "on-error": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "inverse-surface": "#293234",
+                        "secondary-fixed-dim": "#ffb783",
+                        "secondary-fixed": "#ffdcc5",
+                        "on-primary-container": "#79849d",
+                        "on-tertiary": "#ffffff",
+                        "surface-tint": "#545e76",
+                        "surface-bright": "#f2fbfd",
+                        "on-tertiary-container": "#289291",
+                        "secondary": "#944a00",
+                        "on-tertiary-fixed": "#002020",
+                        "inverse-primary": "#bbc6e2",
+                        "surface-container-high": "#e1eaec",
+                        "tertiary": "#000000",
+                        "surface-container-highest": "#dbe4e6",
+                        "on-surface-variant": "#44474c",
+                        "secondary-container": "#fc8f34",
+                        "outline-variant": "#c4c6cc",
+                        "on-error-container": "#93000a",
+                        "on-primary-fixed-variant": "#3c475d",
+                        "tertiary-fixed-dim": "#76d6d5",
+                        "tertiary-container": "#002020",
+                        "surface-container-low": "#ecf5f7",
+                        "surface-dim": "#d2dcde",
+                        "background": "#f2fbfd",
+                        "primary-fixed": "#d7e2ff",
+                        "primary-fixed-dim": "#bbc6e2",
+                        "outline": "#74777d",
+                        "on-background": "#141d1f",
+                        "on-tertiary-fixed-variant": "#004f4f",
+                        "on-primary": "#ffffff",
+                        "surface-container": "#e6eff2",
+                        "error-container": "#ffdad6",
+                        "tertiary-fixed": "#93f2f2"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .arena-hud {
+            background: rgba(219, 228, 230, 0.6);
+            backdrop-filter: blur(10px);
+        }
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+        .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 flex justify-between items-center px-8 h-16 bg-[#f2fbfd] dark:bg-slate-950">
+<div class="text-2xl font-black tracking-tighter text-black dark:text-white font-headline">Debate Masters</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="font-manrope tracking-tight font-bold text-lg text-slate-500 dark:text-slate-400 hover:text-black dark:hover:text-white transition-colors duration-200" href="#">Lobby</a>
+<a class="font-manrope tracking-tight font-bold text-lg text-black dark:text-white border-b-2 border-[#944a00] pb-1" href="#">Arena</a>
+<a class="font-manrope tracking-tight font-bold text-lg text-slate-500 dark:text-slate-400 hover:text-black dark:hover:text-white transition-colors duration-200" href="#">Pricing</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="px-4 py-2 text-sm font-bold bg-primary text-white rounded-xl active:scale-95 transition-transform">Sign Up</button>
+<div class="w-8 h-8 rounded-full bg-surface-container-highest overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Close-up of a professional avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD2XWASxt_sVTx-eNgKShdnjuXxqcal_J2ny0-7GwahX5NJ49qiTiLKAEgwv1WbgihPAssSQgMyCV4txzcoeJ68c5Bqa_8vC_UApr8A03y8zpTzNjvTlB0UYS3Y0eRBFvVT-kvg7jWShRWNIH1TJFncPPkyEL8Piv5g7TWFJsH4MXxorcmk4ePyY5ndIPJbQJKKKeV4RpMuDD7PALuIvjfOvckCVzNIy_s1S6ARjOxhbX9ucryE_Vh2UzbSmW65QktEG40owYmP8GA"/>
+</div>
+</div>
+</nav>
+<main class="pt-24 pb-12 px-6 lg:px-12 max-w-7xl mx-auto min-h-screen">
+<!-- Header Section -->
+<header class="mb-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+<div class="lg:col-span-8">
+<span class="font-label text-xs tracking-widest uppercase text-on-surface-variant mb-2 block">Current Resolution</span>
+<h1 class="font-headline text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-primary">
+                Universal Basic Income is the only viable solution to total automation of the workforce.
+            </h1>
+</div>
+<div class="lg:col-span-4 flex flex-col items-end">
+<div class="arena-hud px-6 py-4 rounded-xl border border-white/20 shadow-sm flex items-center gap-4">
+<span class="material-symbols-outlined text-secondary text-3xl">timer</span>
+<div>
+<div class="font-label text-xs uppercase font-bold text-secondary">Cross Fire Remaining</div>
+<div class="font-headline text-3xl font-black tabular-nums">04:22</div>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Grid Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+<!-- Left Column: Pro & Notes -->
+<div class="lg:col-span-3 space-y-6">
+<!-- Presenting Pro -->
+<section class="bg-surface-container-lowest p-6 rounded-xl relative overflow-hidden border border-outline-variant/30">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-tertiary-container"></div>
+<div class="flex items-center justify-between mb-4">
+<h3 class="font-headline font-bold text-lg">Presenting Pro</h3>
+<span class="px-2 py-1 bg-tertiary-container text-[10px] font-bold text-on-tertiary-container rounded">LIVE</span>
+</div>
+<div class="aspect-square bg-surface-container rounded-lg mb-4 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Pro debater" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD21ZwH27-MbgddzC4m_4qGOh38QMfeQpxABQWTmBPlF48i9fSSs1hBrx12pqiXwS3Uz55D8yFmuU5FBp-iKfuwAaVsyEuo6-Ptmy3-mJAheQjFd1nsPvLJ8DOQwItigRW452fxwkn38tmfwivXlZBN2AXaEUV4rvXXqkSfHsqGmTFovNB_FTs_2fw2WfZ5mWVaFCii3Hp5DwcuIwdEaSZ15Hed958NOLefzOk-lnBNoJiKVnMyxo8Zhe1oUHZ8tS-vg7jYy84A118"/>
+</div>
+<p class="font-body text-xs leading-relaxed text-on-surface-variant line-clamp-3">
+                    "Automation isn't coming; it's here. UBI provides the structural floor necessary..."
+                </p>
+</section>
+<!-- Private Notes Scratchpad -->
+<section class="bg-surface-container-low p-6 rounded-xl border border-outline-variant/30 flex flex-col h-[400px]">
+<div class="flex items-center justify-between mb-4">
+<h4 class="font-label text-xs font-bold uppercase text-on-surface-variant">Private Notes</h4>
+<span class="material-symbols-outlined text-sm text-on-surface-variant">edit_note</span>
+</div>
+<textarea class="w-full flex-grow bg-white/50 border-none focus:ring-0 text-sm font-body resize-none rounded p-2 scrollbar-hide" placeholder="Draft your rebuttal here..."></textarea>
+<div class="mt-4 flex gap-2">
+<button class="flex-1 py-2 text-[10px] font-bold uppercase tracking-wider bg-white rounded border border-outline-variant hover:bg-slate-50 transition-colors">Clear</button>
+<button class="flex-1 py-2 text-[10px] font-bold uppercase tracking-wider bg-primary text-white rounded hover:opacity-90 transition-opacity">Save</button>
+</div>
+</section>
+</div>
+<!-- Middle Column: Arena HUD & Rebuttal Timer -->
+<div class="lg:col-span-6 space-y-6">
+<section class="arena-hud p-8 rounded-xl h-full flex flex-col items-center justify-between text-center relative overflow-hidden min-h-[500px]">
+<div class="w-full space-y-4">
+<h2 class="font-headline text-2xl font-bold">Phase: Cross Fire</h2>
+<div class="w-full bg-surface-container-highest h-2 rounded-full overflow-hidden">
+<div class="bg-secondary h-full w-[65%]"></div>
+</div>
+<p class="font-label text-xs font-bold text-on-surface-variant uppercase tracking-widest">2:45 / 5:00 Mins Elapsed</p>
+</div>
+<!-- Rebuttal Timer Breakdown -->
+<div class="grid grid-cols-2 gap-4 w-full my-8">
+<div class="bg-white/40 p-4 rounded-xl border border-white/20">
+<p class="font-label text-[10px] uppercase font-bold text-slate-500 mb-1">Rebuttal Alpha</p>
+<div class="font-headline text-2xl font-black">02:00</div>
+<div class="w-full bg-slate-200 h-1 rounded mt-2">
+<div class="bg-tertiary-container h-full w-full"></div>
+</div>
+</div>
+<div class="bg-white/40 p-4 rounded-xl border border-white/20">
+<p class="font-label text-[10px] uppercase font-bold text-slate-500 mb-1">Final Summary</p>
+<div class="font-headline text-2xl font-black">03:30</div>
+<div class="w-full bg-slate-200 h-1 rounded mt-2">
+<div class="bg-slate-300 h-full w-0"></div>
+</div>
+</div>
+</div>
+<div class="flex gap-4 w-full">
+<button class="flex-1 flex flex-col items-center p-6 rounded-2xl bg-white/20 hover:bg-white/40 border border-white/30 transition-all group">
+<span class="material-symbols-outlined text-secondary text-3xl mb-2 group-hover:scale-110 transition-transform">back_hand</span>
+<span class="font-label text-xs font-bold">Point of Order</span>
+</button>
+<button class="flex-1 flex flex-col items-center p-6 rounded-2xl bg-white/20 hover:bg-white/40 border border-white/30 transition-all group">
+<span class="material-symbols-outlined text-secondary text-3xl mb-2 group-hover:scale-110 transition-transform">priority_high</span>
+<span class="font-label text-xs font-bold">Request Clarification</span>
+</button>
+<button class="flex-1 flex flex-col items-center p-6 rounded-2xl bg-white/20 hover:bg-white/40 border border-white/30 transition-all group">
+<span class="material-symbols-outlined text-secondary text-3xl mb-2 group-hover:scale-110 transition-transform">database</span>
+<span class="font-label text-xs font-bold">Cite Evidence</span>
+</button>
+</div>
+<div class="pt-8 border-t border-white/20 w-full flex justify-between items-center px-4">
+<div class="text-left">
+<span class="font-label text-[10px] font-bold text-on-surface-variant uppercase block">Upcoming</span>
+<span class="font-headline text-sm font-bold">Rebuttal (10m)</span>
+</div>
+<div class="flex gap-2">
+<div class="w-2 h-2 rounded-full bg-secondary animate-pulse"></div>
+<div class="w-2 h-2 rounded-full bg-surface-container-highest"></div>
+<div class="w-2 h-2 rounded-full bg-surface-container-highest"></div>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Column: Con & Script -->
+<div class="lg:col-span-3 space-y-6">
+<!-- Presenting Con -->
+<section class="bg-surface-container-lowest p-6 rounded-xl relative overflow-hidden border border-outline-variant/30">
+<div class="absolute right-0 top-0 bottom-0 w-1 bg-secondary"></div>
+<div class="flex items-center justify-between mb-4">
+<h3 class="font-headline font-bold text-lg">Presenting Con</h3>
+<span class="px-2 py-1 bg-surface-container text-[10px] font-bold text-slate-400 rounded">WAITING</span>
+</div>
+<div class="aspect-square bg-surface-container rounded-lg mb-4 overflow-hidden grayscale">
+<img class="w-full h-full object-cover" data-alt="Con debater" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBdCA5Fr5orFYvVgGXqyKCVZeB6UDmCPQUtFOsaDqNByBZ1EtfvP78z9fHh-eTvObm1DiOw1dvzYgMQIUbK_VVIe3K_z_Pys50zlT1BouDjnr44U_OpmZiFGY2-hY--ExUAiZeITVidiqLX6o_vNp0IKDrNyAMIWa1JtKI3OtUVhEJVoPbP7yc7qBf-5Osm14hmCR8vTtPmMMga0QQ4RTcESyyzFxHUwGxTkIxY3v3D_O2qOLRa_LFYYzkcP9gIlyuezNqcKuPNQcc"/>
+</div>
+<p class="font-body text-xs leading-relaxed text-on-surface-variant italic line-clamp-3">
+                    Opposition is preparing a counter-claim regarding inflationary pressure...
+                </p>
+</section>
+<!-- Team Script: Con -->
+<section class="bg-surface-container-low p-6 rounded-xl border border-outline-variant/30">
+<h4 class="font-label text-xs font-bold uppercase mb-4 text-on-surface-variant">Team Script: Con</h4>
+<div class="space-y-4 max-h-[350px] overflow-y-auto scrollbar-hide">
+<div class="p-3 bg-white rounded border-r-2 border-secondary shadow-sm">
+<span class="block text-[10px] font-bold text-secondary mb-1">Counter 1</span>
+<p class="text-xs">The risk of hyper-inflation and loss of purchasing power.</p>
+</div>
+<div class="p-3 bg-white rounded border-r-2 border-secondary shadow-sm">
+<span class="block text-[10px] font-bold text-secondary mb-1">Counter 2</span>
+<p class="text-xs">The psychological impact of decoupling survival from productivity.</p>
+</div>
+<div class="p-3 bg-white rounded border-r-2 border-secondary shadow-sm opacity-60">
+<span class="block text-[10px] font-bold text-secondary mb-1">Counter 3</span>
+<p class="text-xs">Administrative complexity and corruption risks.</p>
+</div>
+</div>
+</section>
+</div>
+</div>
+<!-- Expanded AI Bot Judge Section -->
+<section class="mt-12">
+<div class="bg-primary-container text-white rounded-xl overflow-hidden shadow-2xl relative">
+<div class="absolute top-0 right-0 p-8 opacity-5">
+<span class="material-symbols-outlined text-[160px]" style="font-variation-settings: 'FILL' 1;">psychology</span>
+</div>
+<div class="p-8 lg:p-12 relative z-10">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-12">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-secondary rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-2xl" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+</div>
+<div>
+<h2 class="font-headline text-3xl font-bold">AI Bot Judge 2.0</h2>
+<p class="font-label text-xs text-on-primary-container tracking-widest uppercase">Deep Learning Argumentative Engine</p>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="text-center bg-white/5 p-4 rounded-xl border border-white/10 min-w-[120px]">
+<p class="text-[10px] font-bold text-on-primary-container uppercase mb-1">Sentiment</p>
+<p class="font-headline text-xl font-bold text-tertiary-fixed">Analytical</p>
+</div>
+<div class="text-center bg-white/5 p-4 rounded-xl border border-white/10 min-w-[120px]">
+<p class="text-[10px] font-bold text-on-primary-container uppercase mb-1">Confidence</p>
+<p class="font-headline text-xl font-bold text-secondary-fixed">92%</p>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+<!-- Logic & Fallacies -->
+<div class="space-y-8">
+<div>
+<h4 class="font-headline text-lg font-bold mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary-fixed">balance</span>
+                                Logic &amp; Flow
+                            </h4>
+<div class="space-y-4">
+<div class="space-y-2">
+<div class="flex justify-between text-xs font-bold uppercase tracking-tighter">
+<span>PRO TEAM</span>
+<span>88%</span>
+</div>
+<div class="w-full bg-slate-800 h-1.5 rounded-full">
+<div class="bg-tertiary-fixed-dim h-full w-[88%] transition-all duration-1000"></div>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between text-xs font-bold uppercase tracking-tighter">
+<span>CON TEAM</span>
+<span>74%</span>
+</div>
+<div class="w-full bg-slate-800 h-1.5 rounded-full">
+<div class="bg-secondary h-full w-[74%] transition-all duration-1000"></div>
+</div>
+</div>
+</div>
+</div>
+<div>
+<h4 class="font-headline text-lg font-bold mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-error">report_problem</span>
+                                Fallacy Counter
+                            </h4>
+<div class="grid grid-cols-2 gap-4">
+<div class="p-3 bg-white/5 rounded-lg border border-white/5">
+<p class="text-[10px] font-bold text-on-primary-container uppercase">Pro</p>
+<div class="text-2xl font-black text-white">01</div>
+<p class="text-[9px] text-on-primary-container italic mt-1">Straw Man detected</p>
+</div>
+<div class="p-3 bg-white/5 rounded-lg border border-white/5">
+<p class="text-[10px] font-bold text-on-primary-container uppercase">Con</p>
+<div class="text-2xl font-black text-secondary">03</div>
+<p class="text-[9px] text-on-primary-container italic mt-1">Slippery Slope (x2)</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Neural Feedback & Sentiment Analysis -->
+<div class="lg:col-span-2 space-y-6">
+<div class="bg-white/5 backdrop-blur-sm rounded-xl p-8 border border-white/10 h-full flex flex-col">
+<div class="flex justify-between items-start mb-6">
+<h4 class="font-headline text-lg font-bold">Neural Feedback Loop</h4>
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-green-500 animate-ping"></span>
+<span class="text-[10px] font-bold uppercase tracking-widest text-on-primary-container">Real-time Stream</span>
+</div>
+</div>
+<div class="flex-grow space-y-6">
+<p class="font-body text-sm text-on-primary-container leading-relaxed">
+<span class="text-white font-bold block mb-2">Synthesis:</span> 
+                                    The Pro team has established a strong empirical foundation regarding automation trends. However, the <span class="text-secondary-fixed underline decoration-dotted">Sentiment Analysis</span> indicates a rising defensive tone in the Pro response, while the Con team maintains a highly composed, albeit fallacious, rhetorical posture.
+                                </p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="p-4 bg-white/5 rounded-lg">
+<h5 class="text-[10px] font-bold text-white uppercase mb-2">Pro Tone Map</h5>
+<div class="flex gap-1 h-8 items-end">
+<div class="bg-tertiary-fixed w-full h-1/2"></div>
+<div class="bg-tertiary-fixed w-full h-3/4"></div>
+<div class="bg-tertiary-fixed w-full h-full"></div>
+<div class="bg-tertiary-fixed w-full h-2/3"></div>
+<div class="bg-tertiary-fixed w-full h-1/3"></div>
+</div>
+<p class="text-[9px] mt-2 text-on-primary-container">High Intensity / Persuasive</p>
+</div>
+<div class="p-4 bg-white/5 rounded-lg">
+<h5 class="text-[10px] font-bold text-white uppercase mb-2">Con Tone Map</h5>
+<div class="flex gap-1 h-8 items-end">
+<div class="bg-secondary w-full h-1/4"></div>
+<div class="bg-secondary w-full h-1/3"></div>
+<div class="bg-secondary w-full h-1/2"></div>
+<div class="bg-secondary w-full h-1/2"></div>
+<div class="bg-secondary w-full h-1/3"></div>
+</div>
+<p class="text-[9px] mt-2 text-on-primary-container">Low Intensity / Skeptical</p>
+</div>
+</div>
+</div>
+<div class="mt-8 flex flex-wrap gap-3">
+<div class="px-3 py-1 bg-white/10 rounded-full text-[10px] font-bold border border-white/10">SYLLOGISM DETECTED</div>
+<div class="px-3 py-1 bg-white/10 rounded-full text-[10px] font-bold border border-white/10">DATA-BACKED CLAIM</div>
+<div class="px-3 py-1 bg-error/20 text-error-container rounded-full text-[10px] font-bold border border-error/20">LOGICAL FALLACY RISK</div>
+<div class="px-3 py-1 bg-secondary/20 text-secondary-fixed rounded-full text-[10px] font-bold border border-secondary/20">RHETORICAL AGILITY</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Verdict Footer -->
+<div class="mt-12 pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-6">
+<div class="text-center md:text-left">
+<p class="font-label text-xs text-on-primary-container uppercase tracking-[0.2em] mb-1">Projected Winner</p>
+<p class="font-headline text-3xl font-black text-secondary-fixed">Tied / Advantage Pro (+1.2 pts)</p>
+</div>
+<div class="flex gap-4">
+<button class="px-6 py-4 bg-white/5 border border-white/20 text-white rounded-xl font-bold text-sm hover:bg-white/10 transition-all">
+                            Review AI Logs
+                        </button>
+<button class="px-8 py-4 bg-secondary text-white rounded-xl font-bold tracking-tight hover:brightness-110 active:scale-95 transition-all shadow-lg shadow-secondary/20">
+                            Submit Final Verdict Arguments
+                        </button>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-12 px-8 flex flex-col md:flex-row justify-between items-center gap-6 bg-black">
+<div class="font-manrope font-bold text-[#944a00] text-xl">Debate Masters</div>
+<div class="flex flex-wrap justify-center gap-8">
+<a class="font-inter text-[10px] tracking-widest uppercase text-slate-500 hover:text-white transition-colors" href="#">Privacy Policy</a>
+<a class="font-inter text-[10px] tracking-widest uppercase text-slate-500 hover:text-white transition-colors" href="#">Terms of Service</a>
+<a class="font-inter text-[10px] tracking-widest uppercase text-slate-500 hover:text-white transition-colors" href="#">Ethical Conduct</a>
+<a class="font-inter text-[10px] tracking-widest uppercase text-slate-500 hover:text-white transition-colors" href="#">Community Guidelines</a>
+</div>
+<div class="font-inter text-[10px] tracking-widest uppercase text-slate-500">
+        © 2024 Debate Masters. The Modern Lyceum.
+    </div>
+</footer>
+</body></html>
