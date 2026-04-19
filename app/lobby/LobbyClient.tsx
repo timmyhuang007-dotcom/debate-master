@@ -11,6 +11,7 @@ const langs = ["English (US)", "Latin (Vulgate)", "Mandarin", "German"] as const
 export function LobbyClient() {
   const [duration, setDuration] = useState<(typeof durations)[number]>("10min");
   const [lang, setLang] = useState<(typeof langs)[number]>("English (US)");
+  const [resolution, setResolution] = useState("");
 
   return (
     <>
@@ -98,6 +99,8 @@ export function LobbyClient() {
               className="mb-6 w-full border-0 border-b-2 border-outline-variant bg-transparent font-headline text-2xl font-bold placeholder:text-surface-dim focus:border-primary focus:ring-0"
               placeholder="Enter your resolution..."
               rows={3}
+              value={resolution}
+              onChange={(e) => setResolution(e.target.value)}
             />
             <div className="flex flex-wrap gap-3">
               {["Ethics", "Policy", "Metaphysics"].map((t) => (
@@ -197,7 +200,11 @@ export function LobbyClient() {
             </div>
           </div>
           <Link
-            href="/arena"
+            href={
+              resolution.trim()
+                ? `/arena?resolution=${encodeURIComponent(resolution.trim())}`
+                : "/arena"
+            }
             className="group flex w-full items-center justify-center gap-3 rounded-xl bg-primary py-6 font-headline text-xl font-extrabold text-white shadow-lg transition-all active:scale-95"
           >
             Enter the Arena

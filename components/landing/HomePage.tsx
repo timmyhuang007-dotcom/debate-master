@@ -283,7 +283,7 @@ export function HomePage() {
                 </div>
               </div>
               <Link
-                href="/dashboard"
+                href="/signup"
                 className="block w-full rounded-xl bg-primary py-4 text-center font-headline text-lg font-bold text-white hover:opacity-90"
               >
                 Begin My Trial

@@ -1,10 +1,22 @@
 import Link from "next/link";
+import { ArenaArgumentExchange } from "@/components/ArenaArgumentExchange";
 import { ArenaTopNav } from "@/components/ArenaTopNav";
 import { getArenaSnapshot } from "@/lib/data";
 import { IMAGES } from "@/lib/images";
 
-export default async function ArenaPage() {
-  const a = await getArenaSnapshot();
+type ArenaPageProps = {
+  searchParams: Promise<{ resolution?: string | string[] }>;
+};
+
+function firstString(v: string | string[] | undefined): string | undefined {
+  if (v === undefined) return undefined;
+  return typeof v === "string" ? v : v[0];
+}
+
+export default async function ArenaPage({ searchParams }: ArenaPageProps) {
+  const sp = await searchParams;
+  const resolutionFromQuery = firstString(sp.resolution)?.trim();
+  const a = await getArenaSnapshot(resolutionFromQuery || undefined);
 
   return (
     <div className="min-h-screen bg-surface font-body text-on-surface">
@@ -67,60 +79,13 @@ export default async function ArenaPage() {
           </div>
 
           <div className="space-y-6 lg:col-span-6">
-            <section className="arena-hud relative flex min-h-[500px] flex-col items-center justify-between overflow-hidden rounded-xl p-8 text-center">
-              <div className="w-full space-y-4">
-                <h2 className="font-headline text-2xl font-bold">Phase: {a.phase}</h2>
-                <div className="h-2 w-full overflow-hidden rounded-full bg-surface-container-highest">
-                  <div className="h-full bg-secondary" style={{ width: `${a.phaseProgressPct}%` }} />
-                </div>
-                <p className="font-label text-xs font-bold uppercase tracking-widest text-on-surface-variant">{a.elapsedLabel}</p>
-              </div>
-              <div className="my-8 grid w-full grid-cols-2 gap-4">
-                <div className="rounded-xl border border-white/20 bg-white/40 p-4">
-                  <p className="mb-1 font-label text-[10px] font-bold uppercase text-slate-500">Rebuttal Alpha</p>
-                  <div className="font-headline text-2xl font-black">02:00</div>
-                  <div className="mt-2 h-1 w-full rounded bg-slate-200">
-                    <div className="h-full w-full bg-tertiary-container" />
-                  </div>
-                </div>
-                <div className="rounded-xl border border-white/20 bg-white/40 p-4">
-                  <p className="mb-1 font-label text-[10px] font-bold uppercase text-slate-500">Final Summary</p>
-                  <div className="font-headline text-2xl font-black">03:30</div>
-                  <div className="mt-2 h-1 w-full rounded bg-slate-200">
-                    <div className="h-full w-0 bg-slate-300" />
-                  </div>
-                </div>
-              </div>
-              <div className="flex w-full gap-4">
-                {[
-                  { icon: "back_hand", label: "Point of Order" },
-                  { icon: "priority_high", label: "Request Clarification" },
-                  { icon: "database", label: "Cite Evidence" },
-                ].map((x) => (
-                  <button
-                    key={x.label}
-                    type="button"
-                    className="group flex flex-1 flex-col items-center rounded-2xl border border-white/30 bg-white/20 p-6 transition-all hover:bg-white/40"
-                  >
-                    <span className="material-symbols-outlined mb-2 text-3xl text-secondary transition-transform group-hover:scale-110">
-                      {x.icon}
-                    </span>
-                    <span className="font-label text-xs font-bold">{x.label}</span>
-                  </button>
-                ))}
-              </div>
-              <div className="flex w-full items-center justify-between border-t border-white/20 px-4 pt-8">
-                <div className="text-left">
-                  <span className="font-label text-[10px] font-bold uppercase text-on-surface-variant">Upcoming</span>
-                  <span className="block font-headline text-sm font-bold">Rebuttal (10m)</span>
-                </div>
-                <div className="flex gap-2">
-                  <div className="h-2 w-2 animate-pulse rounded-full bg-secondary" />
-                  <div className="h-2 w-2 rounded-full bg-surface-container-highest" />
-                  <div className="h-2 w-2 rounded-full bg-surface-container-highest" />
-                </div>
-              </div>
-            </section>
+            <ArenaArgumentExchange
+              resolution={a.resolution}
+              phase={a.phase}
+              phaseProgressPct={a.phaseProgressPct}
+              elapsedLabel={a.elapsedLabel}
+              initialArguments={a.arguments}
+            />
           </div>
 
           <div className="space-y-6 lg:col-span-3">

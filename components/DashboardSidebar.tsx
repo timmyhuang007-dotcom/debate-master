@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { LogoutButton } from "@/components/LogoutButton";
 import { Icon } from "./Icon";
 
 const items = [
@@ -56,6 +57,10 @@ export function DashboardSidebar() {
         <Icon name="add" />
         Start New Debate
       </Link>
+      <LogoutButton className="mt-3 flex w-full items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white py-2.5 text-sm font-semibold text-slate-600 transition-colors hover:bg-slate-50 md:py-3">
+        <Icon name="logout" className="text-base" />
+        Log out
+      </LogoutButton>
     </aside>
   );
 }

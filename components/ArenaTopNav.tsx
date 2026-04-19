@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { LogoutButton } from "@/components/LogoutButton";
 import { IMAGES } from "@/lib/images";
 
 export function ArenaTopNav() {
@@ -19,12 +20,7 @@ export function ArenaTopNav() {
         </Link>
       </div>
       <div className="flex items-center gap-4">
-        <Link
-          href="/#join"
-          className="rounded-xl bg-primary px-4 py-2 text-sm font-bold text-white active:scale-95"
-        >
-          Sign Up
-        </Link>
+        <LogoutButton className="rounded-xl border border-outline-variant bg-transparent px-4 py-2 text-sm font-bold text-slate-600 transition-colors hover:bg-white dark:text-slate-300" />
         <div className="h-8 w-8 overflow-hidden rounded-full bg-surface-container-highest">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img alt="" className="h-full w-full object-cover" src={IMAGES.arenaNavAvatar} />

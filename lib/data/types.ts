@@ -38,12 +38,22 @@ export type DashboardSnapshot = {
   circle: CirclePeer[];
 };
 
+export type ArenaArgumentSide = "pro" | "con";
+
+export type ArenaArgument = {
+  id: string;
+  side: ArenaArgumentSide;
+  body: string;
+};
+
 export type ArenaSnapshot = {
   resolution: string;
   crossFireRemaining: string;
   phase: string;
   phaseProgressPct: number;
   elapsedLabel: string;
+  /** Opening exchange; new turns appended on the client until debate_sessions exists. */
+  arguments: ArenaArgument[];
 };
 
 export type TournamentCard = {

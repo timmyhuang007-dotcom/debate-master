@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Icon } from "@/components/Icon";
+import { LogoutButton } from "@/components/LogoutButton";
 import { IMAGES } from "@/lib/images";
 
 const items = [
@@ -63,6 +64,10 @@ export function AppSidebar({ active }: { active: "dashboard" | "lobby" }) {
           <Icon name="add" className="text-sm" />
           Start New Debate
         </Link>
+        <LogoutButton className="flex w-full items-center gap-3 rounded-lg px-4 py-3 text-left font-body text-sm text-slate-600 transition-colors hover:bg-[#ecf5f7] hover:text-black dark:hover:bg-slate-800">
+          <Icon name="logout" />
+          <span>Log out</span>
+        </LogoutButton>
         <a className="flex items-center gap-3 px-4 py-3 font-body text-sm text-slate-600 transition-colors hover:text-black" href="#">
           <Icon name="help" />
           <span>Help Center</span>

@@ -53,7 +53,7 @@ export function MarketingNav() {
           Login
         </Link>
         <Link
-          href="/#join"
+          href="/signup"
           className="rounded-xl bg-primary px-4 py-2 font-headline text-sm font-bold text-white hover:opacity-90 active:scale-95 md:px-6"
         >
           Sign Up
@@ -82,6 +82,9 @@ export function MarketingNav() {
             ))}
             <Link href="/login" className="font-headline font-bold text-slate-500" onClick={() => setOpen(false)}>
               Login
+            </Link>
+            <Link href="/signup" className="font-headline font-bold text-primary" onClick={() => setOpen(false)}>
+              Sign Up
             </Link>
           </div>
         </div>

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { LogoutButton } from "@/components/LogoutButton";
 
 type NavKey = "lobby" | "arena" | "pricing";
 
@@ -46,18 +47,7 @@ export function AppTopNav({
       <div className="flex items-center gap-2 md:gap-4">
         {showAuth ? (
           <>
-            <Link
-              href="/login"
-              className="hidden rounded-lg px-5 py-2 font-headline font-bold text-on-surface hover:opacity-80 md:block"
-            >
-              Login
-            </Link>
-            <Link
-              href="/#join"
-              className="rounded-xl bg-primary px-4 py-2 font-headline text-sm font-bold text-white active:scale-95 md:px-6"
-            >
-              Sign Up
-            </Link>
+            <LogoutButton className="hidden rounded-xl border border-outline-variant bg-transparent px-4 py-2 font-headline text-sm font-bold text-slate-600 transition-colors hover:bg-white active:scale-95 dark:text-slate-300 md:block md:px-6" />
             <button
               type="button"
               className="rounded-lg p-2 text-on-surface md:hidden"
@@ -85,9 +75,9 @@ export function AppTopNav({
                 </Link>
               );
             })}
-            <Link href="/login" className="font-headline font-bold text-slate-500" onClick={() => setOpen(false)}>
-              Login
-            </Link>
+            <div onClick={() => setOpen(false)} className="pt-1">
+              <LogoutButton className="w-full rounded-xl border border-outline-variant py-2 font-headline text-sm font-bold text-slate-600" />
+            </div>
           </div>
         </div>
       ) : null}

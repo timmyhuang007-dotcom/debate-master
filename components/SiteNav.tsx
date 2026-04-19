@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { LogoutButton } from "@/components/LogoutButton";
 
 const links = [
   { href: "/dashboard", label: "Dashboard" },
@@ -63,7 +64,7 @@ export function SiteNav({ showMainNav = true }: SiteNavProps) {
             />
           </div>
         )}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 md:gap-3">
           <button
             type="button"
             className="rounded-full p-2 text-indigo-900 transition-colors hover:bg-slate-100"
@@ -71,13 +72,9 @@ export function SiteNav({ showMainNav = true }: SiteNavProps) {
           >
             <span className="material-symbols-outlined">notifications</span>
           </button>
-          <button
-            type="button"
-            className="rounded-full p-2 text-indigo-900 transition-colors hover:bg-slate-100"
-            aria-label="Account"
-          >
-            <span className="material-symbols-outlined">account_circle</span>
-          </button>
+          <LogoutButton className="rounded-full border border-indigo-200/80 bg-surface px-3 py-1.5 font-body text-xs font-semibold text-indigo-900 transition-colors hover:bg-indigo-50 md:text-sm">
+            Log out
+          </LogoutButton>
         </div>
       </div>
     </nav>
